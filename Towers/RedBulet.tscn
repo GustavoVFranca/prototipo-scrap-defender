@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://t7tp6aq8qvp7"]
+
+[ext_resource type="Texture2D" uid="uid://dojjr1itna1ip" path="res://Sprites/towerDefense_tile251.png" id="1_80f5s"]
+[ext_resource type="Script" uid="uid://ulni34xoret2" path="res://Towers/red_bulet.gd" id="1_ajnmn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ofxbc"]
+radius = 13.0
+height = 40.0
+
+[node name="RedBullet" type="CharacterBody2D" unique_id=343840346]
+script = ExtResource("1_ajnmn")
+
+[node name="TowerDefenseTile251" type="Sprite2D" parent="." unique_id=1525843901]
+rotation = 1.5707964
+texture = ExtResource("1_80f5s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2046340557]
+position = Vector2(-1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=123430401]
+rotation = 1.5707964
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=570838690]
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_ofxbc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]

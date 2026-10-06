@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b3ibg3wfoj41i"]
+
+[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://Towers/red_tower_panel.tscn" id="1_qqq2s"]
+
+[node name="UI" type="CanvasLayer" unique_id=1499060151]
+
+[node name="Panel" type="Panel" parent="." unique_id=1723133889]
+offset_left = 2947.0
+offset_top = 3.0
+offset_right = 3710.0
+offset_bottom = 2432.0
+
+[node name="FlowContainer" type="FlowContainer" parent="Panel" unique_id=1689462665]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 25.0
+offset_right = 718.0
+offset_bottom = 2391.0
+
+[node name="RedTowerPanel" parent="Panel/FlowContainer" unique_id=1109134180 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel2" parent="Panel/FlowContainer" unique_id=1073775327 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel3" parent="Panel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel4" parent="Panel/FlowContainer" unique_id=412757773 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel5" parent="Panel/FlowContainer" unique_id=10291841 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel6" parent="Panel/FlowContainer" unique_id=1393482783 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel7" parent="Panel/FlowContainer" unique_id=251479036 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel8" parent="Panel/FlowContainer" unique_id=36321802 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel9" parent="Panel/FlowContainer" unique_id=1334182989 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel10" parent="Panel/FlowContainer" unique_id=37684254 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel11" parent="Panel/FlowContainer" unique_id=82236466 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel12" parent="Panel/FlowContainer" unique_id=98865154 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel13" parent="Panel/FlowContainer" unique_id=560593239 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel14" parent="Panel/FlowContainer" unique_id=2119976027 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel15" parent="Panel/FlowContainer" unique_id=102994893 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
