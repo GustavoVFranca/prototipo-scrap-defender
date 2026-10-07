@@ -20,9 +20,9 @@ func _on_gui_input(event: InputEvent) -> void:
 			
 			currTile = mapPath.get_cell_atlas_coords(tile)
 			if currTile == Vector2i(9,2):	
-				get_child(1).get_node("Area").modulate = Color(0,255,0)
+				get_child(1).get_node("Area").modulate = Color(0,255, 0, 0.3)
 			else:
-				get_child(1).get_node("Area").modulate = Color(255,255,255)
+				get_child(1).get_node("Area").modulate = Color(255,255,255, 0.3)
 	elif event is InputEventMouseButton and event.button_mask == 0:
 		#left click up
 		if event.global_position.x >= 2945:

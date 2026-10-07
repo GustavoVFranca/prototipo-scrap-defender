@@ -12,9 +12,9 @@ offset_bottom = 2432.0
 
 [node name="FlowContainer" type="FlowContainer" parent="Panel" unique_id=1689462665]
 layout_mode = 0
-offset_left = 52.0
+offset_left = 67.0
 offset_top = 25.0
-offset_right = 718.0
+offset_right = 692.0
 offset_bottom = 2391.0
 
 [node name="RedTowerPanel" parent="Panel/FlowContainer" unique_id=1109134180 instance=ExtResource("1_qqq2s")]

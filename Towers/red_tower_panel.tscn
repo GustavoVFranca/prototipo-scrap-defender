@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="1_x7g8e"]
 
 [node name="RedTowerPanel" type="Panel" unique_id=1109134180]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(200, 200)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_j563w")
 
 [node name="TowerDefenseTile250" type="Sprite2D" parent="." unique_id=1921920728]
-position = Vector2(59.999996, 60.000004)
-scale = Vector2(1.8437501, 1.8359375)
+position = Vector2(100, 100)
+scale = Vector2(3.0937502, 3.0898435)
 texture = ExtResource("1_x7g8e")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

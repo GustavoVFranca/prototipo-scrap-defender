@@ -4,10 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_f1add"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(113, 90)
+size = Vector2(80, 90)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
 radius = 400.0
+
+[sub_resource type="GDScript" id="GDScript_1esiv"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	hide()
+
+
+func _draw():
+	var cen = Vector2(0,0)
+	var red = get_parent().get_carent().range
+	var col = Color(1,0,0)
+	draw_circle(cen, red, col)
+	
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5loka"]
 bg_color = Color(1, 0, 0.003921569, 1)
@@ -16,11 +33,80 @@ corner_radius_top_right = 450
 corner_radius_bottom_right = 450
 corner_radius_bottom_left = 450
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qr0ht"]
+bg_color = Color(0.9490196, 0.02745098, 0.007843138, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sn0t7"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_bhunq"]
+script/source = "extends ProgressBar
+
+func _process(delta: float) -> void:
+	self.max_value = get_node(\"Timer\").wait_time
+	self.value = get_node(\"Timer\").time_left
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(0.11764706, 0.13725491, 0.11764706, 0.89411765)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.19215687, 0.39607844, 0.85882354, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riqys"]
+bg_color = Color(0.16180259, 0.617017, 0.99999994, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.38283, 0.87467176, 0.99999994, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1esiv"]
+bg_color = Color(0.9019608, 0.21176471, 0, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(1, 0.007843138, 0, 0.8980392)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f8o3"]
+bg_color = Color(0.4812656, 0.55619234, 1, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.71560895, 0.79728335, 1, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qr0ht"]
+
 [node name="RedTower" type="StaticBody2D" unique_id=76798734]
+input_pickable = true
 script = ExtResource("1_nj3e5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=659046952]
-position = Vector2(0.5, -3)
+position = Vector2(-16, -3)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="Aim" type="Marker2D" parent="." unique_id=734821068]
@@ -36,6 +122,7 @@ texture = ExtResource("2_f1add")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Tower" unique_id=805128767]
 shape = SubResource("CircleShape2D_riqys")
+script = SubResource("GDScript_1esiv")
 
 [node name="BulletContainer" type="Node" parent="." unique_id=780484829]
 
@@ -47,5 +134,92 @@ offset_right = 400.0
 offset_bottom = 400.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
 
+[node name="Upgrade" type="Node" parent="." unique_id=2088972505]
+
+[node name="ProgressBar" type="ProgressBar" parent="Upgrade" unique_id=383122101]
+offset_left = -56.0
+offset_top = -64.0
+offset_right = 57.0
+offset_bottom = -49.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qr0ht")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sn0t7")
+value = 50.0
+show_percentage = false
+script = SubResource("GDScript_bhunq")
+
+[node name="Timer" type="Timer" parent="Upgrade/ProgressBar" unique_id=269552891]
+wait_time = 3.0
+
+[node name="UpgradePanel" type="Panel" parent="Upgrade" unique_id=844832204]
+visible = false
+offset_left = -572.0
+offset_top = 81.0
+offset_right = 4.0
+offset_bottom = 273.0
+scale = Vector2(2, 2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Upgrade/UpgradePanel" unique_id=1690570531]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 31.0
+offset_right = 573.5
+offset_bottom = 156.0
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Range" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=2119014097]
+custom_minimum_size = Vector2(125, 125)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 125.0
+offset_right = 122.0
+offset_bottom = 148.0
+text = "10000"
+horizontal_alignment = 1
+
+[node name="AttackSpeed" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=1259158454]
+custom_minimum_size = Vector2(125, 125)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 125.0
+offset_right = 122.0
+offset_bottom = 148.0
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Power" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=1755220720]
+custom_minimum_size = Vector2(125, 125)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Power" unique_id=807137601]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 125.0
+offset_right = 122.0
+offset_bottom = 148.0
+text = "10000"
+horizontal_alignment = 1
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="Tower" to="." method="_on_tower_body_entered"]
 [connection signal="body_exited" from="Tower" to="." method="_on_tower_body_exited"]
+[connection signal="timeout" from="Upgrade/ProgressBar/Timer" to="." method="_on_timer_timeout"]
