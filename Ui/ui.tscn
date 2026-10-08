@@ -19,9 +19,9 @@ func _process(delta: float):
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
 
 [node name="Panel" type="Panel" parent="." unique_id=1723133889]
-offset_left = 2947.0
+offset_left = 2819.0
 offset_top = 3.0
-offset_right = 3710.0
+offset_right = 3582.0
 offset_bottom = 2432.0
 
 [node name="FlowContainer" type="FlowContainer" parent="Panel" unique_id=1689462665]

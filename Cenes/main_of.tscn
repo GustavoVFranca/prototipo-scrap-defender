@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://hgrhyk7xbaev"]
+
+[ext_resource type="PackedScene" uid="uid://blrjcvxpje8ah" path="res://Tiles/Ground.tscn" id="1_ejalo"]
+[ext_resource type="PackedScene" uid="uid://b3ibg3wfoj41i" path="res://Ui/ui.tscn" id="2_l87q1"]
+[ext_resource type="Script" uid="uid://tmy47lmavk38" path="res://Scripts/path_spawner.gd" id="3_71y7p"]
+
+[node name="MainOf" type="Node2D" unique_id=579672548]
+
+[node name="Ground" parent="." unique_id=1211393992 instance=ExtResource("1_ejalo")]
+
+[node name="UI" parent="." unique_id=1499060151 instance=ExtResource("2_l87q1")]
+
+[node name="PathSpawner" type="Node2D" parent="." unique_id=1031869939]
+script = ExtResource("3_71y7p")
+
+[node name="Timer" type="Timer" parent="PathSpawner" unique_id=416639673]
+autostart = true
+
+[node name="Towers" type="Node2D" parent="." unique_id=1103266912]
+
+[connection signal="timeout" from="PathSpawner/Timer" to="PathSpawner" method="_on_timer_timeout"]

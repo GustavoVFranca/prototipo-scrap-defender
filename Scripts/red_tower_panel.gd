@@ -16,7 +16,7 @@ func _on_gui_input(event: InputEvent):
 			if get_child_count() > 1:
 				get_child(1).global_position = event.global_position
 				
-				var mapPath = get_tree().get_root().get_node("Main/Ground")
+				var mapPath = get_tree().get_root().get_node("MainOf/Ground")
 				var tile = mapPath.local_to_map(get_global_mouse_position())
 				currTile = mapPath.get_cell_atlas_coords(tile)
 				var targets = get_child(1).get_node("TowerDetector").get_overlapping_bodies()
@@ -38,7 +38,7 @@ func _on_gui_input(event: InputEvent):
 				if get_child_count() > 1:
 					get_child(1).queue_free()
 				if currTile == Vector2i(9,2):
-					var path = get_tree().get_root().get_node("Main/Towers")
+					var path = get_tree().get_root().get_node("MainOf/Towers")
 					
 					var targets = get_child(1).get_node("TowerDetector").get_overlapping_bodies()
 					if targets.size() < 1:
