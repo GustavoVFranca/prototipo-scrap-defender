@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://4dc2f52hj2qw"]
 
-[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://red_tower.gd" id="1_nj3e5"]
+[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://Scripts/red_tower.gd" id="1_nj3e5"]
 [ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_f1add"]
+[ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="3_ugiwr"]
+[ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="4_a6mss"]
+[ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="5_261n5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(80, 90)
@@ -12,19 +15,20 @@ radius = 400.0
 [sub_resource type="GDScript" id="GDScript_1esiv"]
 script/source = "extends CollisionShape2D
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
 
 
 func _draw():
 	var cen = Vector2(0,0)
-	var red = get_parent().get_carent().range
-	var col = Color(1,0,0)
+	var red = get_parent().get_parent().range
+	var col = Color(255,255,255, 0.3)
 	draw_circle(cen, red, col)
 	
 "
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvtxy"]
+size = Vector2(84, 95)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5loka"]
 bg_color = Color(1, 0, 0.003921569, 1)
@@ -120,9 +124,18 @@ texture = ExtResource("2_f1add")
 
 [node name="Tower" type="Area2D" parent="." unique_id=542325622]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Tower" unique_id=805128767]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=805128767]
 shape = SubResource("CircleShape2D_riqys")
 script = SubResource("GDScript_1esiv")
+
+[node name="TowerDetector" type="Area2D" parent="." unique_id=1640519611]
+process_mode = 3
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerDetector" unique_id=399608264]
+position = Vector2(-16, -3.5)
+shape = SubResource("RectangleShape2D_hvtxy")
 
 [node name="BulletContainer" type="Node" parent="." unique_id=780484829]
 
@@ -176,6 +189,10 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
 
+[node name="TowerDefenseTile110" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/Range" unique_id=1034645276]
+position = Vector2(63, 63)
+texture = ExtResource("3_ugiwr")
+
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
 layout_mode = 0
 offset_left = 5.5
@@ -192,6 +209,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile297" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1750072122]
+position = Vector2(63, 63)
+texture = ExtResource("4_a6mss")
 
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
 layout_mode = 0
@@ -210,6 +231,10 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
 
+[node name="TowerDefenseTile296" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/Power" unique_id=1668106493]
+position = Vector2(63, 63)
+texture = ExtResource("5_261n5")
+
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Power" unique_id=807137601]
 layout_mode = 0
 offset_left = 5.5
@@ -223,3 +248,8 @@ horizontal_alignment = 1
 [connection signal="body_entered" from="Tower" to="." method="_on_tower_body_entered"]
 [connection signal="body_exited" from="Tower" to="." method="_on_tower_body_exited"]
 [connection signal="timeout" from="Upgrade/ProgressBar/Timer" to="." method="_on_timer_timeout"]
+[connection signal="mouse_entered" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_mouse_exited"]
+[connection signal="pressed" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
+[connection signal="pressed" from="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]
+[connection signal="pressed" from="Upgrade/UpgradePanel/HBoxContainer/Power" to="." method="_on_power_pressed"]

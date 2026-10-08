@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3m4d0is4ohsh"]
 
-[ext_resource type="Script" uid="uid://cvc5f8pg856lr" path="res://Mobs/enemy_a.gd" id="1_03bwv"]
+[ext_resource type="Script" uid="uid://cvc5f8pg856lr" path="res://Scripts/enemy_a.gd" id="1_03bwv"]
 [ext_resource type="Texture2D" uid="uid://dsdbx33mqli0p" path="res://Sprites/towerDefense_tile245.png" id="2_xrkyj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qg3ug"]

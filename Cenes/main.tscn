@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cemurpwbvqgk8"]
 
 [ext_resource type="PackedScene" uid="uid://b3ibg3wfoj41i" path="res://Ui/ui.tscn" id="1_o34vq"]
-[ext_resource type="Script" uid="uid://tmy47lmavk38" path="res://Cenes/path_spawner.gd" id="2_5c6e0"]
+[ext_resource type="Script" uid="uid://tmy47lmavk38" path="res://Scripts/path_spawner.gd" id="2_5c6e0"]
 [ext_resource type="Texture2D" uid="uid://cjmtwstlbu87j" path="res://Sprites/towerDefense_tilesheet.png" id="3_q1vm3"]
 
 [sub_resource type="GDScript" id="GDScript_5c6e0"]

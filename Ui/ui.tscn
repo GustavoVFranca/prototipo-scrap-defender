@@ -2,6 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://Towers/red_tower_panel.tscn" id="1_qqq2s"]
 
+[sub_resource type="GDScript" id="GDScript_riqys"]
+script/source = "extends Label
+
+func _process(delta: float):
+	self.text = \"Health: \" + str(Game.health) 
+"
+
+[sub_resource type="GDScript" id="GDScript_qqq2s"]
+script/source = "extends Label
+
+func _process(delta: float):
+	self.text = \"Gold: \" + str(Game.gold) 
+"
+
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
 
 [node name="Panel" type="Panel" parent="." unique_id=1723133889]
@@ -26,38 +40,20 @@ layout_mode = 2
 [node name="RedTowerPanel3" parent="Panel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
 layout_mode = 2
 
-[node name="RedTowerPanel4" parent="Panel/FlowContainer" unique_id=412757773 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
+[node name="Health" type="Label" parent="." unique_id=1652759787]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 100
+text = "Health:
+"
+script = SubResource("GDScript_riqys")
 
-[node name="RedTowerPanel5" parent="Panel/FlowContainer" unique_id=10291841 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel6" parent="Panel/FlowContainer" unique_id=1393482783 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel7" parent="Panel/FlowContainer" unique_id=251479036 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel8" parent="Panel/FlowContainer" unique_id=36321802 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel9" parent="Panel/FlowContainer" unique_id=1334182989 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel10" parent="Panel/FlowContainer" unique_id=37684254 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel11" parent="Panel/FlowContainer" unique_id=82236466 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel12" parent="Panel/FlowContainer" unique_id=98865154 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel13" parent="Panel/FlowContainer" unique_id=560593239 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel14" parent="Panel/FlowContainer" unique_id=2119976027 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-
-[node name="RedTowerPanel15" parent="Panel/FlowContainer" unique_id=102994893 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
+[node name="Gold" type="Label" parent="." unique_id=503629837]
+offset_left = 639.0
+offset_top = -4.0
+offset_right = 890.0
+offset_bottom = 273.0
+theme_override_font_sizes/font_size = 100
+text = "Gold:
+"
+script = SubResource("GDScript_qqq2s")

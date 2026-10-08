@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cqxuecb4ar4jx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
+font_size = 160
+
+[sub_resource type="GDScript" id="GDScript_riqys"]
+script/source = "extends Button
+
+func _on_pressed():
+	get_tree().change_scene_to_file(\"res://Cenes/main.tscn\")
+"
+
+[sub_resource type="GDScript" id="GDScript_bhunq"]
+script/source = "extends Button
+
+func _on_pressed():
+	get_tree().quit()
+"
+
+[node name="Main menu" type="Node2D" unique_id=1748867343]
+
+[node name="Panel" type="Panel" parent="." unique_id=46821690]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="Label" type="Label" parent="." unique_id=1346440719]
+offset_left = 1.0
+offset_top = 215.0
+offset_right = 1921.0
+offset_bottom = 434.0
+text = "Scrap Defender"
+label_settings = SubResource("LabelSettings_bhunq")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1781847920]
+custom_minimum_size = Vector2(700, 200)
+offset_top = 600.0
+offset_right = 1920.0
+offset_bottom = 900.0
+theme_override_constants/separation = 350
+alignment = 1
+
+[node name="Play" type="Button" parent="HBoxContainer" unique_id=2046131492]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 110
+text = "Play"
+flat = true
+script = SubResource("GDScript_riqys")
+
+[node name="Quit" type="Button" parent="HBoxContainer" unique_id=1985935269]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 110
+text = "Quit"
+flat = true
+script = SubResource("GDScript_bhunq")
+
+[connection signal="pressed" from="HBoxContainer/Play" to="HBoxContainer/Play" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer/Quit" to="HBoxContainer/Quit" method="_on_pressed"]

@@ -4,11 +4,15 @@ extends CharacterBody2D
 var Health = 10
 
 func _process(delta):
-	if Input.is_action_just_pressed("quit"):
-		get_tree().quit()
-		
 	get_parent().set_progress(get_parent().get_progress() + speed*delta)
+		
 	if get_parent().get_progress_ratio() == 1:
-		queue_free()
+		Game.health -= 1
+		death()
+		
 	if Health <= 0:
-		get_parent().get_parent().queue_free()
+		Game.gold += 1
+		death()
+	
+func death():
+	get_parent().get_parent().queue_free()

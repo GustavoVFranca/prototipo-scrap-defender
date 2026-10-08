@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://t7tp6aq8qvp7"]
 
 [ext_resource type="Texture2D" uid="uid://dojjr1itna1ip" path="res://Sprites/towerDefense_tile251.png" id="1_80f5s"]
-[ext_resource type="Script" uid="uid://ulni34xoret2" path="res://Towers/red_bulet.gd" id="1_ajnmn"]
+[ext_resource type="Script" uid="uid://ulni34xoret2" path="res://Scripts/red_bulet.gd" id="1_ajnmn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
 radius = 8.0

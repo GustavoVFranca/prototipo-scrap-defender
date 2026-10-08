@@ -16,12 +16,14 @@ func _process(delta):
 	get_node("Upgrade/ProgressBar").global_position = self.position + Vector2(-64, -81)
 	if is_instance_valid(curr):
 		self.look_at(curr.global_position)
+		
 		if timer.is_stopped():
+			Shoot()
 			timer.start()
 	else:
 		for i in get_node("BulletContainer").get_child_count():
 			get_node("BulletContainer").get_child(i).queue_free()
-
+	Update_powers()
 func Shoot():
 	var tempBullet = Bullet.instantiate()
 	tempBullet.pathName = pathName
@@ -65,3 +67,31 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
 
 func _on_timer_timeout():
 	Shoot()
+
+
+func _on_range_pressed():
+	range += 30
+
+
+func _on_attack_speed_pressed():
+	if reload <= 2:
+		reload += 0.1
+	timer.wait_time = 3 - reload
+
+
+func _on_power_pressed():
+	bulletDamage += 1
+
+func Update_powers():
+	get_node("Upgrade/UpgradePanel/HBoxContainer/AttackSpeed/Label").text = str(3 - reload)
+	get_node("Upgrade/UpgradePanel/HBoxContainer/Power/Label").text = str(bulletDamage)
+	get_node("Upgrade/UpgradePanel/HBoxContainer/Range/Label").text = str(range)
+	
+	get_node("Tower/CollisionShape2D").shape.radius = range
+	
+
+func _on_range_mouse_entered():
+	get_node("Tower/CollisionShape2D").show()
+
+func _on_range_mouse_exited():
+	get_node("Tower/CollisionShape2D").hide()
