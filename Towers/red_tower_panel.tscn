@@ -5,26 +5,25 @@
 [ext_resource type="Texture2D" uid="uid://c5krm80gwhvni" path="res://Sprites/towerDefense_tile272.png" id="3_hvtxy"]
 
 [node name="RedTowerPanel" type="Panel" unique_id=1109134180]
-custom_minimum_size = Vector2(200, 200)
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(140, 140)
+offset_right = 140.0
+offset_bottom = 140.0
 script = ExtResource("1_j563w")
 
 [node name="TowerDefenseTile250" type="Sprite2D" parent="." unique_id=1921920728]
-position = Vector2(100, 100)
-scale = Vector2(3.0937502, 3.0898435)
+position = Vector2(69, 72)
+scale = Vector2(2, 2)
 texture = ExtResource("1_x7g8e")
 
 [node name="TowerDefenseTile272" type="Sprite2D" parent="TowerDefenseTile250" unique_id=137172007]
-position = Vector2(10.989895, 22.65487)
-scale = Vector2(0.42424273, 0.44247788)
+position = Vector2(10.830772, 19.73359)
 texture = ExtResource("3_hvtxy")
 
 [node name="TorretPrice" type="Label" parent="TowerDefenseTile250" unique_id=1751773932]
-offset_left = -21.010101
-offset_top = 7.767383
-offset_right = 8.989899
-offset_bottom = 35.767384
+offset_left = -21.661535
+offset_top = 5.0138955
+offset_right = 8.338465
+offset_bottom = 33.013897
 theme_override_font_sizes/font_size = 20
 text = "10"
 horizontal_alignment = 1
