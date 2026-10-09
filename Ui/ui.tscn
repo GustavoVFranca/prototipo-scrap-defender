@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://b3ibg3wfoj41i"]
 
-[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://Towers/red_tower_panel.tscn" id="1_qqq2s"]
+[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://RedBulletTower/red_tower_panel.tscn" id="1_qqq2s"]
+[ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="2_i7tns"]
+[ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="3_dmtmy"]
+[ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="4_w4ehi"]
+
+[sub_resource type="GDScript" id="GDScript_i7tns"]
+script/source = "extends CanvasLayer
+
+func showUpgradeUi() -> void:
+	get_node(\"UpgradePanel\").show()
+
+func _ready() -> void:
+	get_node(\"UpgradePanel\").hide()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugiwr"]
 bg_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
@@ -19,7 +36,53 @@ func _process(delta: float):
 	self.text = \"Gold: \" + str(Game.gold) 
 "
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6mss"]
+bg_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+expand_margin_left = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riqys"]
+bg_color = Color(0.16180259, 0.617017, 0.99999994, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.38283, 0.87467176, 0.99999994, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1esiv"]
+bg_color = Color(0.9019608, 0.21176471, 0, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(1, 0.007843138, 0, 0.8980392)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f8o3"]
+bg_color = Color(0.4812656, 0.55619234, 1, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.71560895, 0.79728335, 1, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qr0ht"]
+
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
+script = SubResource("GDScript_i7tns")
 
 [node name="Panel" type="Panel" parent="." unique_id=1723133889]
 offset_left = 1620.0
@@ -60,3 +123,96 @@ theme_override_font_sizes/font_size = 70
 text = "Gold:
 "
 script = SubResource("GDScript_qqq2s")
+
+[node name="UpgradePanel" type="Panel" parent="." unique_id=844832204]
+offset_left = 1617.0
+offset_top = 144.0
+offset_right = 2017.0
+offset_bottom = 244.0
+rotation = 1.5707964
+scale = Vector2(2, 2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_a6mss")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UpgradePanel" unique_id=1690570531]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.5
+offset_right = 397.5
+offset_bottom = 84.5
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Range" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=2119014097]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile110" type="Sprite2D" parent="UpgradePanel/HBoxContainer/Range" unique_id=1034645276]
+position = Vector2(34.5, 35.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_i7tns")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 83.183014
+offset_right = 162.20403
+offset_bottom = 106.183014
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[node name="AttackSpeed" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1259158454]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile297" type="Sprite2D" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1750072122]
+position = Vector2(34.5, 34.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_dmtmy")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 83.63748
+offset_right = 165.86595
+offset_bottom = 106.63748
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Power" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1755220720]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile296" type="Sprite2D" parent="UpgradePanel/HBoxContainer/Power" unique_id=1668106493]
+position = Vector2(34, 37)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_w4ehi")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Power" unique_id=807137601]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 82.183014
+offset_right = 164.70749
+offset_bottom = 105.183014
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
+[connection signal="pressed" from="UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]

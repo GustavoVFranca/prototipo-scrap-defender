@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var path = preload("res://Stages/stage 1.tscn")
+@onready var path = preload("res://Stages/stage_1.tscn")
 
 func _on_timer_timeout():
 	var tempPath = path.instantiate()

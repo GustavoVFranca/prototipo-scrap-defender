@@ -1,19 +1,19 @@
 extends StaticBody2D
 
-var Bullet = preload("res://Towers/RedBulet.tscn")
+var Bullet = preload("res://RedBulletTower/red_bullet.tscn")
 var bulletDamage = 5
-var pathName
 var currTargets = []
 var curr
 
 var reload = 0
 var range = 400
 
-@onready var timer = get_node("Upgrade/ProgressBar/Timer")
+@onready var timer = get_node("Upgrade/ReloadBar/Timer")
 var startShooting = false
 
 func _process(delta):
-	get_node("Upgrade/ProgressBar").global_position = self.position + Vector2(-64, -81)
+	curr = find_target()
+	get_node("Upgrade/ReloadBar").global_position = self.position + Vector2(-64, -81)
 	if is_instance_valid(curr):
 		self.look_at(curr.global_position)
 		
@@ -24,20 +24,32 @@ func _process(delta):
 		for i in get_node("BulletContainer").get_child_count():
 			get_node("BulletContainer").get_child(i).queue_free()
 	Update_powers()
+	
+func find_target(): 
+	var best = null
+	for body in get_node("Tower").get_overlapping_bodies():
+		if body.is_in_group("enemies"):
+			var follow = body.get_parent()
+			if best == null or follow.progress > best.progress:
+				best = follow
+	return best
+		
 func Shoot():
+	if not is_instance_valid(curr):
+		return
 	var tempBullet = Bullet.instantiate()
-	tempBullet.pathName = pathName
+	tempBullet.target_node = curr
 	tempBullet.bulletDamage = bulletDamage
 	get_node("BulletContainer").add_child(tempBullet)
 	tempBullet.global_position = $Aim.global_position
 		
 func _on_tower_body_entered(body):
-	if "EnemyA" in body.name:
+	if body.is_in_group("enemies"):
 		var tempArray = []
 		currTargets = get_node("Tower").get_overlapping_bodies()
 		
 		for i in currTargets:
-			if "Enemy" in i.name:
+			if i.is_in_group("enemies"):
 				tempArray.append(i)
 		var currTarget = null
 		
@@ -48,8 +60,7 @@ func _on_tower_body_entered(body):
 				if i.get_parent().get_progress() > currTarget.get_progress():
 					currTarget = i.get_node("../")
 				
-		curr = currTarget		
-		pathName = currTarget.get_parent().name
+		curr = currTarget	
 		
 func _on_tower_body_exited(body):
 	currTargets = get_node("Tower").get_overlapping_bodies()

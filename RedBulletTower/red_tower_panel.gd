@@ -1,6 +1,6 @@
 extends Panel
 
-@onready var tower = preload("res://Towers/red_tower.tscn")
+@onready var tower = preload("res://RedBulletTower/red_tower.tscn")
 
 const COST = 10
 const BUILDABLE_TILE = Vector2i(20, 0)

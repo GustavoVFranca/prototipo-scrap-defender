@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://d3axhsxhsp6bn"]
 
-[ext_resource type="Script" uid="uid://dcx0ihskr6njy" path="res://Scripts/red_tower_panel.gd" id="1_j563w"]
-[ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="1_x7g8e"]
-[ext_resource type="Texture2D" uid="uid://c5krm80gwhvni" path="res://Sprites/towerDefense_tile272.png" id="3_hvtxy"]
+[ext_resource type="Script" uid="uid://dcx0ihskr6njy" path="res://RedBulletTower/red_tower_panel.gd" id="1_vbp5f"]
+[ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_3ougo"]
+[ext_resource type="Texture2D" uid="uid://c5krm80gwhvni" path="res://Sprites/towerDefense_tile272.png" id="3_i515n"]
 
 [node name="RedTowerPanel" type="Panel" unique_id=1109134180]
 custom_minimum_size = Vector2(140, 140)
 offset_right = 140.0
 offset_bottom = 140.0
-script = ExtResource("1_j563w")
+script = ExtResource("1_vbp5f")
 
 [node name="TowerDefenseTile250" type="Sprite2D" parent="." unique_id=1921920728]
 position = Vector2(69, 72)
 scale = Vector2(2, 2)
-texture = ExtResource("1_x7g8e")
+texture = ExtResource("2_3ougo")
 
 [node name="TowerDefenseTile272" type="Sprite2D" parent="TowerDefenseTile250" unique_id=137172007]
 position = Vector2(10.830772, 19.73359)
-texture = ExtResource("3_hvtxy")
+texture = ExtResource("3_i515n")
 
 [node name="TorretPrice" type="Label" parent="TowerDefenseTile250" unique_id=1751773932]
 offset_left = -21.661535

@@ -13,6 +13,6 @@ func _process(delta):
 	if Health <= 0:
 		Game.gold += 1
 		death()
-	
+		
 func death():
 	get_parent().get_parent().queue_free()

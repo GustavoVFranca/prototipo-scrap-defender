@@ -1,31 +1,19 @@
 [gd_scene format=3 uid="uid://4dc2f52hj2qw"]
 
-[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://Scripts/red_tower.gd" id="1_nj3e5"]
-[ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_f1add"]
-[ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="3_ugiwr"]
-[ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="4_a6mss"]
-[ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="5_261n5"]
+[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://RedBulletTower/red_tower.gd" id="1_11o8i"]
+[ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_l6gxa"]
+[ext_resource type="Script" uid="uid://c4oqe7n1w5w75" path="res://RedBulletTower/reload_bar.gd" id="3_l6gxa"]
+[ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="3_oeqni"]
+[ext_resource type="Script" uid="uid://dqen8narisjc5" path="res://RedBulletTower/range_circle.gd" id="3_u8fk4"]
+[ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="4_u8fk4"]
+[ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="5_5fx8w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(80, 90)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+resource_local_to_scene = true
 radius = 400.0
-
-[sub_resource type="GDScript" id="GDScript_1esiv"]
-script/source = "extends CollisionShape2D
-
-func _ready() -> void:
-	hide()
-
-
-func _draw():
-	var cen = Vector2(0,0)
-	var red = get_parent().get_parent().range
-	var col = Color(255,255,255, 0.3)
-	draw_circle(cen, red, col)
-	
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hvtxy"]
 size = Vector2(84, 95)
@@ -42,14 +30,6 @@ bg_color = Color(0.9490196, 0.02745098, 0.007843138, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sn0t7"]
 bg_color = Color(0, 1, 0, 1)
-
-[sub_resource type="GDScript" id="GDScript_bhunq"]
-script/source = "extends ProgressBar
-
-func _process(delta: float) -> void:
-	self.max_value = get_node(\"Timer\").wait_time
-	self.value = get_node(\"Timer\").time_left
-"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
 bg_color = Color(0.11764706, 0.13725491, 0.11764706, 0.89411765)
@@ -107,7 +87,7 @@ corner_radius_bottom_left = 15
 
 [node name="RedTower" type="StaticBody2D" unique_id=76798734]
 input_pickable = true
-script = ExtResource("1_nj3e5")
+script = ExtResource("1_11o8i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=659046952]
 position = Vector2(-16, -3)
@@ -120,13 +100,13 @@ position = Vector2(60, -1)
 position = Vector2(3, -3)
 rotation = 1.5707964
 scale = Vector2(2, 2)
-texture = ExtResource("2_f1add")
+texture = ExtResource("2_l6gxa")
 
 [node name="Tower" type="Area2D" parent="." unique_id=542325622]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=805128767]
 shape = SubResource("CircleShape2D_riqys")
-script = SubResource("GDScript_1esiv")
+script = ExtResource("3_u8fk4")
 
 [node name="TowerDetector" type="Area2D" parent="." unique_id=1640519611]
 process_mode = 3
@@ -149,7 +129,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
 
 [node name="Upgrade" type="Node" parent="." unique_id=2088972505]
 
-[node name="ProgressBar" type="ProgressBar" parent="Upgrade" unique_id=383122101]
+[node name="ReloadBar" type="ProgressBar" parent="Upgrade" unique_id=383122101]
 offset_left = -56.0
 offset_top = -64.0
 offset_right = 57.0
@@ -158,30 +138,32 @@ theme_override_styles/background = SubResource("StyleBoxFlat_qr0ht")
 theme_override_styles/fill = SubResource("StyleBoxFlat_sn0t7")
 value = 50.0
 show_percentage = false
-script = SubResource("GDScript_bhunq")
+script = ExtResource("3_l6gxa")
 
-[node name="Timer" type="Timer" parent="Upgrade/ProgressBar" unique_id=269552891]
+[node name="Timer" type="Timer" parent="Upgrade/ReloadBar" unique_id=269552891]
 wait_time = 3.0
 
 [node name="UpgradePanel" type="Panel" parent="Upgrade" unique_id=844832204]
-offset_left = -572.0
-offset_top = 81.0
-offset_right = 4.0
-offset_bottom = 273.0
+visible = false
+offset_left = -494.0
+offset_top = 153.0
+offset_right = -94.0
+offset_bottom = 253.0
+rotation = 1.5707964
 scale = Vector2(2, 2)
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Upgrade/UpgradePanel" unique_id=1690570531]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 35.5
-offset_right = 570.5
-offset_bottom = 160.5
+offset_left = 2.0
+offset_top = 14.5
+offset_right = 397.5
+offset_bottom = 84.5
 theme_override_constants/separation = 60
 alignment = 1
 
 [node name="Range" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=2119014097]
-custom_minimum_size = Vector2(125, 125)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
@@ -189,20 +171,23 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
 
 [node name="TowerDefenseTile110" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/Range" unique_id=1034645276]
-position = Vector2(63, 63)
-texture = ExtResource("3_ugiwr")
+position = Vector2(34.5, 35.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_oeqni")
 
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
 layout_mode = 0
-offset_left = 5.5
-offset_top = 125.0
-offset_right = 122.0
-offset_bottom = 148.0
+offset_left = 67.0
+offset_top = 83.183014
+offset_right = 162.20403
+offset_bottom = 106.183014
+rotation = 4.712389
 text = "10000"
 horizontal_alignment = 1
 
 [node name="AttackSpeed" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=1259158454]
-custom_minimum_size = Vector2(125, 125)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
@@ -210,20 +195,23 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
 
 [node name="TowerDefenseTile297" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1750072122]
-position = Vector2(63, 63)
-texture = ExtResource("4_a6mss")
+position = Vector2(34.5, 34.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_u8fk4")
 
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
 layout_mode = 0
-offset_left = 5.5
-offset_top = 125.0
-offset_right = 122.0
-offset_bottom = 148.0
+offset_left = 68.0
+offset_top = 83.63748
+offset_right = 165.86595
+offset_bottom = 106.63748
+rotation = 4.712389
 text = "10000"
 horizontal_alignment = 1
 
 [node name="Power" type="Button" parent="Upgrade/UpgradePanel/HBoxContainer" unique_id=1755220720]
-custom_minimum_size = Vector2(125, 125)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
@@ -231,22 +219,25 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
 
 [node name="TowerDefenseTile296" type="Sprite2D" parent="Upgrade/UpgradePanel/HBoxContainer/Power" unique_id=1668106493]
-position = Vector2(63, 63)
-texture = ExtResource("5_261n5")
+position = Vector2(34, 37)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_5fx8w")
 
 [node name="Label" type="Label" parent="Upgrade/UpgradePanel/HBoxContainer/Power" unique_id=807137601]
 layout_mode = 0
-offset_left = 5.5
-offset_top = 125.0
-offset_right = 122.0
-offset_bottom = 148.0
+offset_left = 71.5
+offset_top = 82.183014
+offset_right = 164.70749
+offset_bottom = 105.183014
+rotation = 4.712389
 text = "10000"
 horizontal_alignment = 1
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="Tower" to="." method="_on_tower_body_entered"]
 [connection signal="body_exited" from="Tower" to="." method="_on_tower_body_exited"]
-[connection signal="timeout" from="Upgrade/ProgressBar/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Upgrade/ReloadBar/Timer" to="." method="_on_timer_timeout"]
 [connection signal="mouse_entered" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_mouse_entered"]
 [connection signal="mouse_exited" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_mouse_exited"]
 [connection signal="pressed" from="Upgrade/UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
