@@ -51,6 +51,10 @@ func _on_gui_input(event: InputEvent):
 			if pode:
 				var nova = tower.instantiate()
 				get_tree().get_root().get_node("MainOf/Towers").add_child(nova)
+				
+				var ui = get_node("/root/MainOf/UI")
+				nova.selecionada.connect(ui.selecionar_torre)
+
 				nova.global_position = event.global_position
 				nova.get_node("Area").hide()
 				Game.gold -= COST

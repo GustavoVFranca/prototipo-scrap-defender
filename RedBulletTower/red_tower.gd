@@ -1,5 +1,6 @@
 extends StaticBody2D
 
+signal selecionada(torre)
 var Bullet = preload("res://RedBulletTower/red_bullet.tscn")
 var bulletDamage = 5
 var currTargets = []
@@ -67,7 +68,8 @@ func _on_tower_body_exited(body):
 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
-	if event is InputEventMouseButton and event.button_mask == 1:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		selecionada.emit(self)
 		var towerPath = get_tree().get_root().get_node("MainOf/Towers")
 		for i in towerPath.get_child_count():
 			if towerPath.get_child(i).name != self.name:
@@ -80,19 +82,30 @@ func _on_timer_timeout():
 	Shoot()
 
 
-func _on_range_pressed():
+
+func upgrade_range():
 	range += 30
 
+func _on_range_pressed():
+	upgrade_range()
 
-func _on_attack_speed_pressed():
+func upgrade_power():
+	bulletDamage += 1
+
+func _on_power_pressed():
+	upgrade_power()
+	
+func upgrade_attack_speed():
 	if reload <= 2:
 		reload += 0.1
 	timer.wait_time = 3 - reload
 
+func _on_attack_speed_pressed():
+	upgrade_attack_speed()
 
-func _on_power_pressed():
-	bulletDamage += 1
-
+func mostrar_alcance(mostrar: bool) -> void:
+	$Tower/CollisionShape2D.visible = mostrar
+	
 func Update_powers():
 	get_node("Upgrade/UpgradePanel/HBoxContainer/AttackSpeed/Label").text = str(3 - reload)
 	get_node("Upgrade/UpgradePanel/HBoxContainer/Power/Label").text = str(bulletDamage)

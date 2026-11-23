@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 var target_node: Node2D
-var speed = 1000
+var speed = 3000
+
 var bulletDamage
 
 func _physics_process(_delta):

@@ -8,6 +8,15 @@
 [sub_resource type="GDScript" id="GDScript_i7tns"]
 script/source = "extends CanvasLayer
 
+var torre_selecionada
+var torre_antes_do_clique = null
+
+func atualizar_painel():
+	var botoes = $UpgradePanel/HBoxContainer
+	botoes.get_node(\"Range/Label\").text = str(torre_selecionada.range)
+	botoes.get_node(\"Power/Label\").text = str(torre_selecionada.bulletDamage)
+	botoes.get_node(\"AttackSpeed/Label\").text = \"%.1f s\" % torre_selecionada.timer.wait_time
+	
 func showUpgradeUi() -> void:
 	get_node(\"UpgradePanel\").show()
 
@@ -17,6 +26,50 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func selecionar_torre(torre):
+	if torre == torre_antes_do_clique:
+		return
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.mostrar_alcance(false)
+	
+	atualizar_painel()
+	
+	torre_selecionada = torre
+	$UpgradePanel/HBoxContainer/Range/Label.text = str(torre_selecionada.range)
+	torre_selecionada.mostrar_alcance(true)
+	showUpgradeUi()
+	
+func desselecionar_torre() -> void:
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.mostrar_alcance(false)
+
+	torre_selecionada = null
+	$UpgradePanel.hide()
+	
+func _on_range_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_range()
+		$UpgradePanel/HBoxContainer/Range/Label.text = str(torre_selecionada.range)
+		
+func _on_power_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_power()
+		atualizar_painel()
+
+func _on_attack_speed_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_attack_speed()
+		atualizar_painel()
+		
+func _on_button_pressed() -> void:
+	desselecionar_torre()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			torre_antes_do_clique = torre_selecionada
+			desselecionar_torre()
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugiwr"]
@@ -214,5 +267,16 @@ rotation = 4.712389
 text = "10000"
 horizontal_alignment = 1
 
+[node name="Button" type="Button" parent="UpgradePanel" unique_id=1171909694]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 0.99999875
+offset_right = 45.0
+offset_bottom = 31.999998
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+text = "X"
+
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]
+[connection signal="pressed" from="UpgradePanel/Button" to="." method="_on_button_pressed"]
