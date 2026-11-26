@@ -5,6 +5,7 @@ var Bullet = preload("res://RedBulletTower/red_bullet.tscn")
 var bulletDamage = 5
 var currTargets = []
 var curr
+var towerVallue = 10
 
 var reload = 0
 var range = 400
@@ -14,7 +15,6 @@ var startShooting = false
 
 func _process(delta):
 	curr = find_target()
-	get_node("Upgrade/ReloadBar").global_position = self.position + Vector2(-64, -81)
 	if is_instance_valid(curr):
 		self.look_at(curr.global_position)
 		
@@ -70,50 +70,40 @@ func _on_tower_body_exited(body):
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		selecionada.emit(self)
-		var towerPath = get_tree().get_root().get_node("MainOf/Towers")
-		for i in towerPath.get_child_count():
-			if towerPath.get_child(i).name != self.name:
-				towerPath.get_child(i).get_node("Upgrade/UpgradePanel").hide()
-		get_node("Upgrade/UpgradePanel").visible = !get_node("Upgrade/UpgradePanel").visible
-		get_node("Upgrade/UpgradePanel").global_position = self.position + Vector2(-571,81)
-
 
 func _on_timer_timeout():
 	Shoot()
 
-
-
+func sell_tower():
+	Game.gold += towerVallue
+	self.queue_free()
+	
 func upgrade_range():
-	range += 30
-
-func _on_range_pressed():
-	upgrade_range()
+	if Game.gold >= 2:
+		range += 30
+		Game.gold -= 2
+		towerVallue += 2
 
 func upgrade_power():
-	bulletDamage += 1
+	if Game.gold >= 3:
+		bulletDamage += 1
+		Game.gold -= 3
+		towerVallue += 3
 
-func _on_power_pressed():
-	upgrade_power()
-	
 func upgrade_attack_speed():
-	if reload <= 2:
-		reload += 0.1
-	timer.wait_time = 3 - reload
-
-func _on_attack_speed_pressed():
-	upgrade_attack_speed()
-
+	if Game.gold >= 3:
+		if reload <= 2:
+			reload += 0.1
+			Game.gold -= 3
+			towerVallue += 3
+		timer.wait_time = 3 - reload
+		
 func mostrar_alcance(mostrar: bool) -> void:
 	$Tower/CollisionShape2D.visible = mostrar
 	
 func Update_powers():
-	get_node("Upgrade/UpgradePanel/HBoxContainer/AttackSpeed/Label").text = str(3 - reload)
-	get_node("Upgrade/UpgradePanel/HBoxContainer/Power/Label").text = str(bulletDamage)
-	get_node("Upgrade/UpgradePanel/HBoxContainer/Range/Label").text = str(range)
+	$Tower/CollisionShape2D.shape.radius = range
 	
-	get_node("Tower/CollisionShape2D").shape.radius = range
-	
-
 func _on_range_mouse_entered():
 	get_node("Tower/CollisionShape2D").show()
 
