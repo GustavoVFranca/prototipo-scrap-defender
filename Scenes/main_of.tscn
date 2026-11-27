@@ -14,7 +14,6 @@
 script = ExtResource("3_7ipjm")
 
 [node name="Timer" type="Timer" parent="PathSpawner" unique_id=416639673]
-autostart = true
 
 [node name="Towers" type="Node2D" parent="." unique_id=1103266912]
 

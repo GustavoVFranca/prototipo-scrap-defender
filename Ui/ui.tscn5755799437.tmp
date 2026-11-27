@@ -1,0 +1,364 @@
+[gd_scene format=3 uid="uid://b3ibg3wfoj41i"]
+
+[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://RedBulletTower/red_tower_panel.tscn" id="1_qqq2s"]
+[ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="2_i7tns"]
+[ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="3_dmtmy"]
+[ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="4_w4ehi"]
+
+[sub_resource type="GDScript" id="GDScript_i7tns"]
+script/source = "extends CanvasLayer
+
+var torre_selecionada
+var torre_antes_do_clique = null
+
+func atualizar_painel():
+	var botoes = $UpgradePanel/HBoxContainer
+	botoes.get_node(\"Range/Label\").text = str(torre_selecionada.range)
+	botoes.get_node(\"Power/Label\").text = str(torre_selecionada.bulletDamage)
+	botoes.get_node(\"AttackSpeed/Label\").text = \"%.1f s\" % torre_selecionada.timer.wait_time
+	
+func showUpgradeUi() -> void:
+	get_node(\"UpgradePanel\").show()
+
+func _ready() -> void:
+	get_node(\"UpgradePanel\").hide()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func selecionar_torre(torre):
+	if torre == torre_antes_do_clique:
+		return
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.mostrar_alcance(false)
+	
+	torre_selecionada = torre
+	atualizar_painel()
+	torre_selecionada.mostrar_alcance(true)
+	showUpgradeUi()
+	
+func desselecionar_torre() -> void:
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.mostrar_alcance(false)
+
+	torre_selecionada = null
+	$UpgradePanel.hide()
+	
+func _on_range_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_range()
+		$UpgradePanel/HBoxContainer/Range/Label.text = str(torre_selecionada.range)
+		
+func _on_power_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_power()
+		atualizar_painel()
+
+func _on_attack_speed_pressed():
+	if is_instance_valid(torre_selecionada):
+		torre_selecionada.upgrade_attack_speed()
+		atualizar_painel()
+		
+func _on_button_pressed() -> void:
+	desselecionar_torre()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			torre_antes_do_clique = torre_selecionada
+			desselecionar_torre()
+
+func _on_sell_pressed() -> void:
+	torre_selecionada.sell_tower()
+	desselecionar_torre()
+
+
+func _on_start_pressed() -> void:
+	get_node(\"../PathSpawner\").start_stage()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugiwr"]
+bg_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="GDScript" id="GDScript_riqys"]
+script/source = "extends Label
+
+func _process(delta: float):
+	self.text = \"Health: \" + str(Game.health) 
+"
+
+[sub_resource type="GDScript" id="GDScript_qqq2s"]
+script/source = "extends Label
+
+func _process(delta: float):
+	self.text = \"Wave: \" + str(Game.current_wave) 
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6mss"]
+bg_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+expand_margin_left = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riqys"]
+bg_color = Color(0.16180259, 0.617017, 0.99999994, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.38283, 0.87467176, 0.99999994, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1esiv"]
+bg_color = Color(0.9019608, 0.21176471, 0, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(1, 0.007843138, 0, 0.8980392)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f8o3"]
+bg_color = Color(0.4812656, 0.55619234, 1, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.71560895, 0.79728335, 1, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qr0ht"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qr0ht"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmtmy"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4ehi"]
+bg_color = Color(0.53333336, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sn0t7"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i7tns"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2gq2s"]
+bg_color = Color(0.53333336, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(18.892157, 18.892157, 17.624435, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2r0jt"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvofd"]
+bg_color = Color(0.56, 0.93, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e80nj"]
+bg_color = Color(0, 0.69411767, 0, 1)
+
+[node name="UI" type="CanvasLayer" unique_id=1499060151]
+script = SubResource("GDScript_i7tns")
+
+[node name="TowersPanel" type="Panel" parent="." unique_id=1723133889]
+offset_left = 1620.0
+offset_top = 1.0
+offset_right = 1920.0
+offset_bottom = 1079.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ugiwr")
+
+[node name="FlowContainer" type="FlowContainer" parent="TowersPanel" unique_id=1689462665]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 296.0
+offset_bottom = 1044.0
+
+[node name="RedTowerPanel" parent="TowersPanel/FlowContainer" unique_id=1109134180 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel2" parent="TowersPanel/FlowContainer" unique_id=1073775327 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="RedTowerPanel3" parent="TowersPanel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
+layout_mode = 2
+
+[node name="Health" type="Label" parent="." unique_id=1652759787]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 70
+text = "Health:
+"
+script = SubResource("GDScript_riqys")
+
+[node name="Gold" type="Label" parent="." unique_id=503629837]
+offset_left = 457.0
+offset_top = -7.0
+offset_right = 708.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 70
+text = "Gold:
+"
+script = SubResource("GDScript_qqq2s")
+
+[node name="UpgradePanel" type="Panel" parent="." unique_id=844832204]
+offset_left = 1617.0
+offset_top = 144.0
+offset_right = 2017.0
+offset_bottom = 244.0
+rotation = 1.5707964
+scale = Vector2(2, 2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_a6mss")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UpgradePanel" unique_id=1690570531]
+layout_mode = 0
+offset_left = -0.49999595
+offset_top = 13.000001
+offset_right = 359.82574
+offset_bottom = 83.0
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="Range" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=2119014097]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile110" type="Sprite2D" parent="UpgradePanel/HBoxContainer/Range" unique_id=1034645276]
+position = Vector2(34.5, 35.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_i7tns")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 83.183014
+offset_right = 162.20403
+offset_bottom = 106.183014
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[node name="AttackSpeed" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1259158454]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile297" type="Sprite2D" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1750072122]
+position = Vector2(34.5, 34.5)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_dmtmy")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 83.63748
+offset_right = 165.86595
+offset_bottom = 106.63748
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Power" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1755220720]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="TowerDefenseTile296" type="Sprite2D" parent="UpgradePanel/HBoxContainer/Power" unique_id=1668106493]
+position = Vector2(34, 37)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_w4ehi")
+
+[node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Power" unique_id=807137601]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 82.183014
+offset_right = 164.70749
+offset_bottom = 105.183014
+rotation = 4.712389
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="UpgradePanel" unique_id=1171909694]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 0.99999875
+offset_right = 45.0
+offset_bottom = 31.999998
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qr0ht")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dmtmy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w4ehi")
+text = "X"
+
+[node name="Sell" type="Button" parent="UpgradePanel" unique_id=821245887]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 81.999985
+offset_right = 437.0
+offset_bottom = 112.999985
+rotation = -1.5707964
+theme_override_styles/normal = SubResource("StyleBoxFlat_sn0t7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i7tns")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2gq2s")
+text = "SELL"
+
+[node name="StartPanel" type="Panel" parent="." unique_id=210464709]
+offset_left = 1620.0
+offset_top = 1019.0
+offset_right = 1920.0
+offset_bottom = 1079.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="Start" type="Button" parent="StartPanel" unique_id=1071101139]
+layout_mode = 0
+offset_left = 116.0
+offset_right = 176.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_2r0jt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
+text = "Start"
+
+[node name="Wave" type="Label" parent="." unique_id=410776889]
+offset_left = 1255.0
+offset_top = -2.0
+offset_right = 1506.0
+offset_bottom = 275.0
+theme_override_font_sizes/font_size = 70
+text = "Wave:
+"
+script = SubResource("GDScript_qqq2s")
+
+[connection signal="pressed" from="UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
+[connection signal="pressed" from="UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]
+[connection signal="pressed" from="UpgradePanel/HBoxContainer/Power" to="." method="_on_power_pressed"]
+[connection signal="pressed" from="UpgradePanel/Close" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="UpgradePanel/Sell" to="." method="_on_sell_pressed"]
+[connection signal="pressed" from="StartPanel/Start" to="." method="_on_start_pressed"]

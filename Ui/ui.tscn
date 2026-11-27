@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b8ubaqwwo5gin" path="res://Sprites/towerDefense_tile110.png" id="2_i7tns"]
 [ext_resource type="Texture2D" uid="uid://8yvwy22g57sj" path="res://Sprites/towerDefense_tile297.png" id="3_dmtmy"]
 [ext_resource type="Texture2D" uid="uid://dpgeg5qfasvj0" path="res://Sprites/towerDefense_tile296.png" id="4_w4ehi"]
+[ext_resource type="Script" uid="uid://bqo75setf0tx4" path="res://Ui/wave.gd" id="5_dmtmy"]
 
 [sub_resource type="GDScript" id="GDScript_i7tns"]
 script/source = "extends CanvasLayer
@@ -72,6 +73,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_sell_pressed() -> void:
 	torre_selecionada.sell_tower()
 	desselecionar_torre()
+
+
+func _on_start_pressed() -> void:
+	get_node(\"../PathSpawner\").start_stage()
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugiwr"]
@@ -162,6 +167,9 @@ bg_color = Color(0, 1, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvofd"]
 bg_color = Color(0.56, 0.93, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e80nj"]
+bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
 script = SubResource("GDScript_i7tns")
@@ -336,10 +344,22 @@ offset_right = 176.0
 offset_bottom = 60.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_2r0jt")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
 text = "Start"
+
+[node name="Wave" type="Label" parent="." unique_id=410776889]
+offset_left = 1255.0
+offset_top = -2.0
+offset_right = 1506.0
+offset_bottom = 275.0
+theme_override_font_sizes/font_size = 70
+text = "Wave:
+"
+script = ExtResource("5_dmtmy")
 
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Power" to="." method="_on_power_pressed"]
 [connection signal="pressed" from="UpgradePanel/Close" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="UpgradePanel/Sell" to="." method="_on_sell_pressed"]
+[connection signal="pressed" from="StartPanel/Start" to="." method="_on_start_pressed"]
