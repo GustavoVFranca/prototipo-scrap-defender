@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://d3m4d0is4ohsh"]
 
 [ext_resource type="Script" uid="uid://cvc5f8pg856lr" path="res://Mobs/enemy_a.gd" id="1_dck6a"]
-[ext_resource type="Texture2D" uid="uid://dsdbx33mqli0p" path="res://Sprites/towerDefense_tile245.png" id="2_up1lu"]
+[ext_resource type="Texture2D" uid="uid://b8s85lakckjj" path="res://Sprites/soldado.png" id="2_dck6a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qg3ug"]
 
 [node name="EnemyA" type="CharacterBody2D" unique_id=792014927 groups=["enemies"]]
 script = ExtResource("1_dck6a")
 
-[node name="TowerDefenseTile245" type="Sprite2D" parent="." unique_id=1567560842]
+[node name="soldier" type="Sprite2D" parent="." unique_id=1567560842]
+texture_filter = 1
 scale = Vector2(2, 2)
-texture = ExtResource("2_up1lu")
+texture = ExtResource("2_dck6a")
+hframes = 8
+vframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2145593753]
 shape = SubResource("CircleShape2D_qg3ug")

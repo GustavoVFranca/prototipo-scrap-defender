@@ -2,7 +2,7 @@ extends Node2D
 
 signal wave_finished
 
-@onready var path = preload("res://Stages/enemy_a_on_path.tscn")
+const ENEMY = preload("res://Mobs/enemy_a.tscn")
 var left_enemies_spawn = 0
 var left_enemies_alive = 0
 
@@ -19,12 +19,20 @@ func start_stage() -> void:
 	$Timer.start()
 
 func _on_timer_timeout():
-	var tempPath = path.instantiate()
-	tempPath.tree_exited.connect(on_enemy_removed)
+	var path = get_tree().get_first_node_in_group("enemy_path")
+	if path == null:
+		push_error("Nenhum nó no grupo enemy_path")
+		return
+
+	var follow = PathFollow2D.new()
+	follow.loop = false
+	follow.rotates = false
+	follow.tree_exited.connect(on_enemy_removed)
 
 	left_enemies_spawn -= 1
 	left_enemies_alive += 1
-	add_child(tempPath)
+	path.add_child(follow)
+	follow.add_child(ENEMY.instantiate())
 
 	if left_enemies_spawn == 0:
 		$Timer.stop()

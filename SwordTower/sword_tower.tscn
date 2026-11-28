@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://4dc2f52hj2qw"]
 
-[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://RedBulletTower/red_tower.gd" id="1_11o8i"]
-[ext_resource type="Texture2D" uid="uid://bfxrvim0b4x65" path="res://Sprites/towerDefense_tile250.png" id="2_l6gxa"]
-[ext_resource type="Script" uid="uid://c4oqe7n1w5w75" path="res://RedBulletTower/reload_bar.gd" id="3_l6gxa"]
-[ext_resource type="Script" uid="uid://dqen8narisjc5" path="res://RedBulletTower/range_circle.gd" id="3_u8fk4"]
+[ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://SwordTower/sword_tower.gd" id="1_11o8i"]
+[ext_resource type="Texture2D" uid="uid://bb5bkhupjam82" path="res://Sprites/base_lanca_espadas.png" id="2_dc14y"]
+[ext_resource type="Texture2D" uid="uid://cmg8ni7pd6r3y" path="res://Sprites/head.png" id="2_r3s2m"]
+[ext_resource type="Script" uid="uid://c4oqe7n1w5w75" path="res://SwordTower/reload_bar.gd" id="3_l6gxa"]
+[ext_resource type="Script" uid="uid://dqen8narisjc5" path="res://SwordTower/range_circle.gd" id="3_u8fk4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(80, 90)
+size = Vector2(87, 74)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
 resource_local_to_scene = true
@@ -32,18 +33,27 @@ bg_color = Color(0, 1, 0, 1)
 input_pickable = true
 script = ExtResource("1_11o8i")
 
+[node name="Base" type="Sprite2D" parent="." unique_id=1425219354]
+texture_filter = 1
+position = Vector2(0, 11)
+scale = Vector2(2, 2)
+texture = ExtResource("2_dc14y")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=432445774]
+texture_filter = 1
+position = Vector2(0, -18)
+scale = Vector2(2, 2)
+texture = ExtResource("2_r3s2m")
+offset = Vector2(0, 8)
+hframes = 8
+vframes = 16
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=659046952]
-position = Vector2(-16, -3)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="Aim" type="Marker2D" parent="." unique_id=734821068]
-position = Vector2(60, -1)
-
-[node name="TowerDefenseTile250" type="Sprite2D" parent="." unique_id=1518413201]
-position = Vector2(3, -3)
-rotation = 1.5707964
-scale = Vector2(2, 2)
-texture = ExtResource("2_l6gxa")
+position = Vector2(44, -19)
 
 [node name="Tower" type="Area2D" parent="." unique_id=542325622]
 
@@ -57,17 +67,17 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TowerDetector" unique_id=399608264]
-position = Vector2(-16, -3.5)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_hvtxy")
 
 [node name="BulletContainer" type="Node" parent="." unique_id=780484829]
 
 [node name="Area" type="Panel" parent="." unique_id=565044650]
 modulate = Color(0, 0, 1, 0.3529412)
-offset_left = -400.0
-offset_top = -400.0
-offset_right = 400.0
-offset_bottom = 400.0
+offset_left = -399.0
+offset_top = -397.0
+offset_right = 401.0
+offset_bottom = 403.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
 
 [node name="Upgrade" type="Node" parent="." unique_id=2088972505]

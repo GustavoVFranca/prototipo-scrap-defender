@@ -1,39 +1,53 @@
 extends Panel
 
-@onready var tower = preload("res://RedBulletTower/red_tower.tscn")
+@onready var tower = preload("res://SwordTower/sword_tower.tscn")
 
-const RedTower = preload("res://RedBulletTower/red_tower.gd")
+const RedTower = preload("res://SwordTower/sword_tower.gd")
 const COST = RedTower.BUILD_COST
-const BUILDABLE_TILE = Vector2i(20, 0)
 const UI_LIMIT_X = 1620
 
+var build_image: Image
+var ghost: Node2D = null
 
-func _get_tile_coords(pos: Vector2) -> Vector2i:
-	var ground = get_tree().get_root().get_node("MainOf/Ground")
-	var tile = ground.local_to_map(ground.to_local(pos))
-	return ground.get_cell_atlas_coords(tile)
-		
+
+func _get_build_image() -> Image:
+	if build_image == null:
+		var level = get_tree().get_first_node_in_group("level")
+		if level and level.build_mask:
+			build_image = level.build_mask.get_image()
+	return build_image
+
+
+func _can_build_here(pos: Vector2) -> bool:
+	var img = _get_build_image()
+	if img == null:
+		return false
+	var p = Vector2i(pos)
+	if p.x < 0 or p.y < 0 or p.x >= img.get_width() or p.y >= img.get_height():
+		return false
+	return img.get_pixelv(p).r > 0.5
+
+
 func _on_gui_input(event: InputEvent):
 	if Game.gold < COST:
 		return
 
 	# CLICOU COM O MOUSE
 	if event is InputEventMouseButton and event.button_mask == 1:
-		if get_child_count() > 1:
+		if ghost != null:
 			return
-		var ghost = tower.instantiate()
+		ghost = tower.instantiate()
 		add_child(ghost)
 		ghost.process_mode = Node.PROCESS_MODE_DISABLED
 		ghost.global_position = event.global_position
 
 	# ARRASTANDO O MOUSE
 	elif event is InputEventMouseMotion and event.button_mask == 1:
-		if get_child_count() > 1:
-			var ghost = get_child(1)
+		if ghost != null:
 			ghost.global_position = event.global_position
 
 			var targets = ghost.get_node("TowerDetector").get_overlapping_bodies()
-			var tile_ok = _get_tile_coords(event.global_position) == BUILDABLE_TILE
+			var tile_ok = _can_build_here(event.global_position)
 			var pode = tile_ok and targets.size() == 0 and event.global_position.x < UI_LIMIT_X
 
 			if pode:
@@ -43,16 +57,15 @@ func _on_gui_input(event: InputEvent):
 
 	# SOLTOU O MOUSE
 	elif event is InputEventMouseButton and event.button_mask == 0:
-		if get_child_count() > 1:
-			var ghost = get_child(1)
+		if ghost != null:
 			var targets = ghost.get_node("TowerDetector").get_overlapping_bodies()
-			var tile_ok = _get_tile_coords(event.global_position) == BUILDABLE_TILE
+			var tile_ok = _can_build_here(event.global_position)
 			var pode = tile_ok and targets.size() == 0 and event.global_position.x < UI_LIMIT_X
 
 			if pode:
 				var nova = tower.instantiate()
 				get_tree().get_root().get_node("MainOf/Towers").add_child(nova)
-				
+
 				var ui = get_node("/root/MainOf/UI")
 				nova.selecionada.connect(ui.selecionar_torre)
 
@@ -61,3 +74,4 @@ func _on_gui_input(event: InputEvent):
 				Game.gold -= COST
 
 			ghost.queue_free()
+			ghost = null

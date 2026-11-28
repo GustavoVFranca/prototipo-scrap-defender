@@ -1,7 +1,7 @@
 extends StaticBody2D
 
 signal selecionada(torre)
-var Bullet = preload("res://RedBulletTower/red_bullet.tscn")
+var Bullet = preload("res://SwordTower/sword_bullet.tscn")
 var bulletDamage = 5
 var currTargets = []
 var curr
@@ -12,12 +12,13 @@ var reload = 0
 var range = 400
 
 @onready var timer = get_node("Upgrade/ReloadBar/Timer")
+@onready var head = $Head
 var startShooting = false
 
 func _process(delta):
 	curr = find_target()
 	if is_instance_valid(curr):
-		self.look_at(curr.global_position)
+		aim_at(curr.global_position)
 		
 		if timer.is_stopped():
 			Shoot()
@@ -100,6 +101,12 @@ func upgrade_attack_speed():
 		timer.wait_time = 2.0 - reload
 		Game.gold -= 3
 		towerVallue += 3
+		
+func aim_at(target_pos: Vector2) -> void:
+	var angle = (target_pos - global_position).angle()
+	var row = posmod(int(round(angle / (TAU / 16.0))), 16)
+	head.frame_coords = Vector2i(0, row)
+	$Aim.position = Vector2.RIGHT.rotated(angle) * 40
 		
 func mostrar_alcance(mostrar: bool) -> void:
 	$Tower/CollisionShape2D.visible = mostrar
