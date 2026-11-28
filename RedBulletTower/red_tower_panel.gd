@@ -2,7 +2,8 @@ extends Panel
 
 @onready var tower = preload("res://RedBulletTower/red_tower.tscn")
 
-const COST = 10
+const RedTower = preload("res://RedBulletTower/red_tower.gd")
+const COST = RedTower.BUILD_COST
 const BUILDABLE_TILE = Vector2i(20, 0)
 const UI_LIMIT_X = 1620
 

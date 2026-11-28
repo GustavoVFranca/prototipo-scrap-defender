@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://hgrhyk7xbaev"]
 
-[ext_resource type="PackedScene" uid="uid://blrjcvxpje8ah" path="res://Stages/ground.tscn" id="1_7ipjm"]
 [ext_resource type="PackedScene" uid="uid://b3ibg3wfoj41i" path="res://Ui/ui.tscn" id="2_h23wx"]
 [ext_resource type="Script" uid="uid://tmy47lmavk38" path="res://Stages/path_spawner.gd" id="3_7ipjm"]
+[ext_resource type="PackedScene" uid="uid://cypg6kj8i5hsa" path="res://Scenes/fase1.tscn" id="3_h23wx"]
 
 [node name="MainOf" type="Node2D" unique_id=579672548]
 
-[node name="Ground" parent="." unique_id=1211393992 instance=ExtResource("1_7ipjm")]
+[node name="Fase1" parent="." unique_id=595220087 instance=ExtResource("3_h23wx")]
+visible = false
 
 [node name="UI" parent="." unique_id=1499060151 instance=ExtResource("2_h23wx")]
 

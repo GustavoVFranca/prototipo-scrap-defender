@@ -2,7 +2,7 @@ extends Node2D
 
 signal wave_finished
 
-@onready var path = preload("res://Stages/stage_1.tscn")
+@onready var path = preload("res://Stages/enemy_a_on_path.tscn")
 var left_enemies_spawn = 0
 var left_enemies_alive = 0
 
@@ -12,6 +12,10 @@ func start_stage() -> void:
 
 	Game.current_wave += 1
 	left_enemies_spawn = Game.current_wave * 3
+	
+	for tower in $"../Towers".get_children():
+		tower.reset_reload()
+		
 	$Timer.start()
 
 func _on_timer_timeout():

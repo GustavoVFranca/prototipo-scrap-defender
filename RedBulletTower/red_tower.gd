@@ -5,7 +5,8 @@ var Bullet = preload("res://RedBulletTower/red_bullet.tscn")
 var bulletDamage = 5
 var currTargets = []
 var curr
-var towerVallue = 10
+const BUILD_COST = 8
+var towerVallue = BUILD_COST
 
 var reload = 0
 var range = 400
@@ -73,7 +74,10 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
 
 func _on_timer_timeout():
 	Shoot()
-
+	
+func reset_reload() -> void:
+	timer.stop()
+	
 func sell_tower():
 	Game.gold += towerVallue
 	self.queue_free()
@@ -91,12 +95,11 @@ func upgrade_power():
 		towerVallue += 3
 
 func upgrade_attack_speed():
-	if Game.gold >= 3:
-		if reload <= 2:
-			reload += 0.1
-			Game.gold -= 3
-			towerVallue += 3
-		timer.wait_time = 3 - reload
+	if Game.gold >= 3 and reload < 1.0:
+		reload = minf(reload + 0.1, 1.0)
+		timer.wait_time = 2.0 - reload
+		Game.gold -= 3
+		towerVallue += 3
 		
 func mostrar_alcance(mostrar: bool) -> void:
 	$Tower/CollisionShape2D.visible = mostrar

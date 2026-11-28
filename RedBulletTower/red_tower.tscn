@@ -84,7 +84,7 @@ show_percentage = false
 script = ExtResource("3_l6gxa")
 
 [node name="Timer" type="Timer" parent="Upgrade/ReloadBar" unique_id=269552891]
-wait_time = 3.0
+wait_time = 2.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="Tower" to="." method="_on_tower_body_entered"]

@@ -1,6 +1,6 @@
 extends Node
 
-var gold = 10
+var gold = 100
 var health = 10
 var current_wave = 0
 
