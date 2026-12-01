@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://rpaesa0pdjo4"]
+
+[ext_resource type="Script" uid="uid://cdy0j1uoprvua" path="res://Mobs/RealGuard.gd" id="1_cpf25"]
+[ext_resource type="Texture2D" uid="uid://bud0ymckeqjth" path="res://Sprites/Mobs/guarda_real.png" id="1_sgbno"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cpf25"]
+radius = 15.980092
+
+[node name="RealGuard" type="CharacterBody2D" unique_id=1843777792 groups=["enemies"]]
+scale = Vector2(1.8, 1.8)
+script = ExtResource("1_cpf25")
+
+[node name="RealGuardSprite" type="Sprite2D" parent="." unique_id=1146477540]
+texture_filter = 1
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("1_sgbno")
+hframes = 8
+vframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=646740250]
+position = Vector2(0, -4.0000005)
+scale = Vector2(1.8, 1.8)
+shape = SubResource("CircleShape2D_cpf25")

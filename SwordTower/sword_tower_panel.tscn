@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d3axhsxhsp6bn"]
 
-[ext_resource type="Texture2D" uid="uid://gvbo47syonxt" path="res://Sprites/ui_oficina/arte/slot.png" id="1_m4php"]
+[ext_resource type="Texture2D" uid="uid://gvbo47syonxt" path="res://Sprites/ui_oficina/slot.png" id="1_m4php"]
 [ext_resource type="Script" uid="uid://dcx0ihskr6njy" path="res://SwordTower/sword_tower_panel.gd" id="2_bkamq"]
-[ext_resource type="Texture2D" uid="uid://n0ksjc7cyel5" path="res://Sprites/ui_oficina/arte/espadas.png" id="3_x0byq"]
-[ext_resource type="Texture2D" uid="uid://cl3w5cwjx7jha" path="res://Sprites/ui_oficina/arte/ouro.png" id="4_cltf7"]
+[ext_resource type="Texture2D" uid="uid://n0ksjc7cyel5" path="res://Sprites/ui_oficina/espadas.png" id="3_x0byq"]
+[ext_resource type="Texture2D" uid="uid://cl3w5cwjx7jha" path="res://Sprites/ui_oficina/ouro.png" id="4_cltf7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfh8d"]
 texture = ExtResource("1_m4php")

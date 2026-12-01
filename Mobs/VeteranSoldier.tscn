@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgisoqt1wp6h6"]
+
+[ext_resource type="Texture2D" uid="uid://5ci1gaml7md4" path="res://Sprites/Mobs/veterano.png" id="1_isjpr"]
+[ext_resource type="Script" uid="uid://bn17q7c757oqy" path="res://Mobs/VeteranSoldier.gd" id="1_jiwrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qg3ug"]
+radius = 12.110726
+
+[node name="VeteranSoldier" type="CharacterBody2D" unique_id=1874190221 groups=["enemies"]]
+scale = Vector2(1.8, 1.8)
+script = ExtResource("1_jiwrk")
+
+[node name="VeteranSoldierSprite" type="Sprite2D" parent="." unique_id=1567560842]
+texture_filter = 1
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("1_isjpr")
+hframes = 8
+vframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2145593753]
+position = Vector2(3, 0)
+scale = Vector2(1.8, 1.8)
+shape = SubResource("CircleShape2D_qg3ug")

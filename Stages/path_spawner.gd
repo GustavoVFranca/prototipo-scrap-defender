@@ -2,7 +2,9 @@ extends Node2D
 
 signal wave_finished
 
-const ENEMY = preload("res://Mobs/enemy_a.tscn")
+const Soldier = preload("res://Mobs/Soldier.tscn")
+const VeteranSoldier = preload("res://Mobs/VeteranSoldier.tscn")
+const RealGuard = preload("res://Mobs/RealGuard.tscn")
 var left_enemies_spawn = 0
 var left_enemies_alive = 0
 
@@ -32,7 +34,7 @@ func _on_timer_timeout():
 	left_enemies_spawn -= 1
 	left_enemies_alive += 1
 	path.add_child(follow)
-	follow.add_child(ENEMY.instantiate())
+	follow.add_child(RealGuard.instantiate())
 
 	if left_enemies_spawn == 0:
 		$Timer.stop()

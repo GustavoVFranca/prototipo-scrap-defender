@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fw6ryhhay760"]
 
-[ext_resource type="PackedScene" uid="uid://d3m4d0is4ohsh" path="res://Mobs/enemy_a.tscn" id="2_yse0w"]
+[ext_resource type="PackedScene" uid="uid://d3m4d0is4ohsh" path="res://Mobs/Soldier.tscn" id="2_yse0w"]
 
 [sub_resource type="Curve2D" id="Curve2D_tn8ii"]
 _data = {

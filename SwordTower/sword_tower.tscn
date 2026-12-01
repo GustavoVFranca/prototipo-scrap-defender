@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4dc2f52hj2qw"]
 
 [ext_resource type="Script" uid="uid://vdm3eriajsbv" path="res://SwordTower/sword_tower.gd" id="1_11o8i"]
-[ext_resource type="Texture2D" uid="uid://bb5bkhupjam82" path="res://Sprites/base_lanca_espadas.png" id="2_dc14y"]
+[ext_resource type="Texture2D" uid="uid://c5yb7xpgapv3x" path="res://Sprites/base.png" id="2_dc14y"]
 [ext_resource type="Texture2D" uid="uid://cmg8ni7pd6r3y" path="res://Sprites/head.png" id="2_r3s2m"]
 [ext_resource type="Script" uid="uid://c4oqe7n1w5w75" path="res://SwordTower/reload_bar.gd" id="3_l6gxa"]
 [ext_resource type="Script" uid="uid://dqen8narisjc5" path="res://SwordTower/range_circle.gd" id="3_u8fk4"]
@@ -58,6 +58,7 @@ position = Vector2(44, -19)
 [node name="Tower" type="Area2D" parent="." unique_id=542325622]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=805128767]
+scale = Vector2(0.5, 0.5)
 shape = SubResource("CircleShape2D_riqys")
 script = ExtResource("3_u8fk4")
 
@@ -74,10 +75,10 @@ shape = SubResource("RectangleShape2D_hvtxy")
 
 [node name="Area" type="Panel" parent="." unique_id=565044650]
 modulate = Color(0, 0, 1, 0.3529412)
-offset_left = -399.0
-offset_top = -397.0
-offset_right = 401.0
-offset_bottom = 403.0
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
 
 [node name="Upgrade" type="Node" parent="." unique_id=2088972505]
