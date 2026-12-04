@@ -68,3 +68,15 @@ func _on_sell_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	get_node("../PathSpawner").start_stage()
+
+
+func _on_speed_up_pressed() -> void:
+	if Engine.time_scale == 1.0:
+		Engine.time_scale = 2.0
+		$StartPanel/SpeedUp.text = "2x"
+	elif Engine.time_scale == 2:
+		Engine.time_scale = 3.0
+		$StartPanel/SpeedUp.text = "3x"
+	else:
+		Engine.time_scale = 1.0	
+		$StartPanel/SpeedUp.text = "1x"

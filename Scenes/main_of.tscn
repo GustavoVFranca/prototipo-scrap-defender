@@ -6,7 +6,7 @@
 
 [node name="MainOf" type="Node2D" unique_id=579672548]
 
-[node name="Stage2" parent="." unique_id=2068165640 groups=["level"] instance=ExtResource("1_7ipjm")]
+[node name="level2" parent="." unique_id=2068165640 groups=["level"] instance=ExtResource("1_7ipjm")]
 
 [node name="UI" parent="." unique_id=1499060151 instance=ExtResource("2_h23wx")]
 

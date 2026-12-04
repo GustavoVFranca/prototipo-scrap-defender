@@ -5,8 +5,8 @@ const CLOCKWISE = true
 const ANIM_FPS = 10.0
 
 @export var speed: float = 150;
-var Health = 15
-var damage = 2
+var Health = 20
+var damage = 3
 
 @onready var sprite = $VeteranSoldierSprite
 var last_pos := Vector2.ZERO

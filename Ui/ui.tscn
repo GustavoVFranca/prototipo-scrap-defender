@@ -19,6 +19,38 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ougo"]
 texture = ExtResource("2_a2gh4")
 
+[sub_resource type="GDScript" id="GDScript_bhunq"]
+resource_name = "TowersPanel"
+script/source = "extends Control
+
+@onready var aba: Button = $Aba
+@onready var x_aberto: float = position.x
+
+var loja_aberta = true
+var animacao: Tween
+
+func _ready() -> void:
+	aba.pressed.connect(_alternar_loja)
+
+func _alternar_loja() -> void:
+	loja_aberta = not loja_aberta
+
+	if animacao:
+		animacao.kill()
+
+	var destino = x_aberto
+	if loja_aberta:
+		aba.text = \">\"
+	else:
+		destino = get_viewport_rect().size.x
+		aba.text = \"<\"
+
+	animacao = create_tween()
+	animacao.set_trans(Tween.TRANS_QUAD)
+	animacao.set_ease(Tween.EASE_OUT)
+	animacao.tween_property(self, \"position:x\", destino, 0.25)
+"
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i515n"]
 texture = ExtResource("4_085eu")
 
@@ -118,6 +150,7 @@ offset_top = 4.0
 offset_right = 1914.0
 offset_bottom = 1082.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3ougo")
+script = SubResource("GDScript_bhunq")
 
 [node name="FlowContainer" type="FlowContainer" parent="TowersPanel" unique_id=1689462665]
 layout_mode = 0
@@ -134,6 +167,13 @@ layout_mode = 2
 
 [node name="RedTowerPanel3" parent="TowersPanel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
 layout_mode = 2
+
+[node name="Aba" type="Button" parent="TowersPanel" unique_id=1654048653]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 24.0
+offset_bottom = 80.0
+text = ">"
 
 [node name="UpgradePanel" type="Panel" parent="." unique_id=844832204]
 offset_left = 1346.0
@@ -277,13 +317,25 @@ offset_right = 1920.0
 offset_bottom = 1079.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
 
+[node name="SpeedUp" type="Button" parent="StartPanel" unique_id=815450251]
+texture_filter = 1
+layout_mode = 0
+offset_left = 52.0
+offset_top = 4.0
+offset_right = 108.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
+text = "1x"
+
 [node name="Start" type="Button" parent="StartPanel" unique_id=1071101139]
 texture_filter = 1
 layout_mode = 0
-offset_left = 123.0
-offset_top = -8.0
-offset_right = 183.0
-offset_bottom = 52.0
+offset_left = 171.0
+offset_top = 4.0
+offset_right = 227.0
+offset_bottom = 56.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
@@ -366,4 +418,5 @@ script = ExtResource("5_dmtmy")
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Power" to="." method="_on_power_pressed"]
 [connection signal="pressed" from="UpgradePanel/Sell" to="." method="_on_sell_pressed"]
 [connection signal="pressed" from="UpgradePanel/Close" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="StartPanel/SpeedUp" to="." method="_on_speed_up_pressed"]
 [connection signal="pressed" from="StartPanel/Start" to="." method="_on_start_pressed"]

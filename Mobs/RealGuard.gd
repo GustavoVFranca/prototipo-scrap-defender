@@ -5,8 +5,8 @@ const CLOCKWISE = true
 const ANIM_FPS = 10.0
 
 @export var speed: float = 120;
-var Health = 20
-var damage = 5
+var Health = 30
+var damage = 7
 
 @onready var sprite = $RealGuardSprite
 var last_pos := Vector2.ZERO

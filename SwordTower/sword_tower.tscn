@@ -41,7 +41,7 @@ texture = ExtResource("2_dc14y")
 
 [node name="Head" type="Sprite2D" parent="." unique_id=432445774]
 texture_filter = 1
-position = Vector2(0, -18)
+position = Vector2(1, -20)
 scale = Vector2(2, 2)
 texture = ExtResource("2_r3s2m")
 offset = Vector2(0, 8)
@@ -84,10 +84,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
 [node name="Upgrade" type="Node" parent="." unique_id=2088972505]
 
 [node name="ReloadBar" type="ProgressBar" parent="Upgrade" unique_id=383122101]
-offset_left = -56.0
-offset_top = -64.0
-offset_right = 57.0
-offset_bottom = -49.0
+visible = false
+offset_left = -57.0
+offset_top = -105.0
+offset_right = 56.0
+offset_bottom = -90.0
 theme_override_styles/background = SubResource("StyleBoxFlat_qr0ht")
 theme_override_styles/fill = SubResource("StyleBoxFlat_sn0t7")
 value = 50.0
