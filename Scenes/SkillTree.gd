@@ -44,7 +44,7 @@ func show_unlocked_upgrades():
 		if prerequisite == null:
 			button.show()
 			continue
-		elif Game.upgrade_levels.get(prerequisite.id, 0) == 1:
+		elif Game.upgrade_levels.get(prerequisite.id, 0) >= 1:
 			button.show()
 			
 		var line = button.get_node("UpgradeLine")

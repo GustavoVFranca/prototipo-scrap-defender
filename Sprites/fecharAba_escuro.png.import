@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd54euqohcwki"
-path="res://.godot/imported/fundoUpgradesBranco.png-5efe9174bfe885ba1dd4e5a308f2d71e.ctex"
+uid="uid://drr8vtgbq6k37"
+path="res://.godot/imported/fecharAba_escuro.png-c613e748dc727d146c5d6e80da790d07.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/fundoUpgradesBranco.png"
-dest_files=["res://.godot/imported/fundoUpgradesBranco.png-5efe9174bfe885ba1dd4e5a308f2d71e.ctex"]
+source_file="res://Sprites/fecharAba_escuro.png"
+dest_files=["res://.godot/imported/fecharAba_escuro.png-c613e748dc727d146c5d6e80da790d07.ctex"]
 
 [params]
 

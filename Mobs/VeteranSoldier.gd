@@ -18,11 +18,11 @@ func _process(delta):
 	
 		
 	if get_parent().get_progress_ratio() == 1:
-		Game.health -= damage
+		Game.base_health -= damage
 		death()
 		
 	if Health <= 0:
-		Game.gold += 1
+		Game.base_coins += 1
 		death()
 	
 	update_sprite(delta)

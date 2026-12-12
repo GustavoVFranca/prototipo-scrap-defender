@@ -80,26 +80,26 @@ func reset_reload() -> void:
 	timer.stop()
 	
 func sell_tower():
-	Game.gold += towerVallue
+	Game.base_coins += towerVallue
 	self.queue_free()
 	
 func upgrade_range():
-	if Game.gold >= 2:
+	if Game.base_coins >= 2:
 		range += 30
-		Game.gold -= 2
+		Game.base_coins -= 2
 		towerVallue += 2
 
 func upgrade_power():
-	if Game.gold >= 3:
+	if Game.base_coins >= 3:
 		bulletDamage += 1
-		Game.gold -= 3
+		Game.base_coins -= 3
 		towerVallue += 3
 
 func upgrade_attack_speed():
-	if Game.gold >= 3 and reload < 1.0:
+	if Game.base_coins >= 3 and reload < 1.0:
 		reload = minf(reload + 0.1, 1.0)
 		timer.wait_time = 2.0 - reload
-		Game.gold -= 3
+		Game.base_coins -= 3
 		towerVallue += 3
 		
 func aim_at(target_pos: Vector2) -> void:

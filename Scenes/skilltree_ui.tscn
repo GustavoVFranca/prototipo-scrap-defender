@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://272pgrkb46a2"]
 
 [ext_resource type="Script" uid="uid://h24pbanrgp3" path="res://Scenes/SkillTree.gd" id="1_whq3u"]
-[ext_resource type="Texture2D" uid="uid://dd54euqohcwki" path="res://Sprites/fundoUpgradesBranco.png" id="2_8h856"]
-[ext_resource type="Texture2D" uid="uid://cpsga5cxkovdp" path="res://Sprites/PontosTree.png" id="3_neqmh"]
-[ext_resource type="Texture2D" uid="uid://cfk4la2yeifwj" path="res://Sprites/botaoArvoreBranco.png" id="4_8h856"]
+[ext_resource type="Texture2D" uid="uid://dd54euqohcwki" path="res://Sprites/ArtesOficiais/fundoUpgradesBranco.png" id="2_8h856"]
+[ext_resource type="Texture2D" uid="uid://cpsga5cxkovdp" path="res://Sprites/ArtesOficiais/PontosTree.png" id="3_neqmh"]
+[ext_resource type="Texture2D" uid="uid://cfk4la2yeifwj" path="res://Sprites/ArtesOficiais/botaoArvoreBranco.png" id="4_8h856"]
 [ext_resource type="Resource" uid="uid://crgqip3kg10up" path="res://Upgrades/starting_coins.tres" id="5_eofs1"]
 [ext_resource type="Resource" uid="uid://dlrua0mgx48mv" path="res://Upgrades/tower_discount.tres" id="6_8h856"]
 [ext_resource type="FontFile" uid="uid://jk86lx6gtrw3" path="res://Font/PixelifySans-Medium.ttf" id="6_mycn8"]
@@ -23,7 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://wru0lb67cpc0" path="res://Sprites/OficialIcons/coraçãoComMaisCima.png" id="15_kwb2o"]
 [ext_resource type="Texture2D" uid="uid://cw03rax0s0jw0" path="res://Sprites/OficialIcons/meio coração.png" id="18_5wex2"]
 [ext_resource type="Texture2D" uid="uid://ddcul8wdlh7lg" path="res://Sprites/OficialIcons/arco.png" id="19_nrje0"]
+[ext_resource type="Texture2D" uid="uid://c8jqs8mlhx5wr" path="res://Sprites/OficialIcons/BALA X2.png" id="20_m5jn4"]
 [ext_resource type="Texture2D" uid="uid://cylpsxr256j2v" path="res://Sprites/OficialIcons/velocidade.png" id="23_kwb2o"]
+[ext_resource type="Texture2D" uid="uid://d3b86aoclsps6" path="res://Sprites/OficialIcons/força.png" id="26_klox0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6cnte"]
 texture = ExtResource("3_neqmh")
@@ -258,19 +260,19 @@ texture = ExtResource("18_5wex2")
 [node name="DoubleShot" type="Button" parent="." unique_id=1569050310 groups=["upgrade_buttons"]]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1475.0
-offset_top = 360.0
-offset_right = 1530.0
-offset_bottom = 415.0
+offset_left = 1474.0
+offset_top = 359.0
+offset_right = 1529.0
+offset_bottom = 414.0
 scale = Vector2(1.5, 1.5)
 theme_override_styles/normal = SubResource("StyleBoxTexture_bhunq")
 script = SubResource("GDScript_8epu7")
 upgrade = ExtResource("9_1eomw")
 
-[node name="Sprite2D" type="Sprite2D" parent="DoubleShot" unique_id=2111723624]
-position = Vector2(26, 28)
+[node name="Sprite2D" type="Sprite2D" parent="DoubleShot" unique_id=342068001]
+position = Vector2(27.333334, 52.666668)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("6_neqmh")
+texture = ExtResource("20_m5jn4")
 
 [node name="Range" type="Button" parent="." unique_id=2004059634 groups=["upgrade_buttons"]]
 texture_filter = 1
@@ -321,7 +323,7 @@ upgrade = ExtResource("12_neqmh")
 [node name="Sprite2D" type="Sprite2D" parent="Damage" unique_id=2067940280]
 position = Vector2(27.333334, 28.666666)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("6_neqmh")
+texture = ExtResource("26_klox0")
 
 [node name="UpgradeInfo" type="TextureRect" parent="." unique_id=550787364]
 texture_filter = 1

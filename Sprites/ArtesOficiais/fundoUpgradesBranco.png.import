@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpsga5cxkovdp"
-path="res://.godot/imported/PontosTree.png-6ed4e89a2df0c4dd0be5b8b0760a5b41.ctex"
+uid="uid://dd54euqohcwki"
+path="res://.godot/imported/fundoUpgradesBranco.png-f20de8f9425841a4efc1f19f658f0fce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/PontosTree.png"
-dest_files=["res://.godot/imported/PontosTree.png-6ed4e89a2df0c4dd0be5b8b0760a5b41.ctex"]
+source_file="res://Sprites/ArtesOficiais/fundoUpgradesBranco.png"
+dest_files=["res://.godot/imported/fundoUpgradesBranco.png-f20de8f9425841a4efc1f19f658f0fce.ctex"]
 
 [params]
 

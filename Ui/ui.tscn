@@ -2,19 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://SwordTower/sword_tower_panel.tscn" id="1_qqq2s"]
 [ext_resource type="Script" uid="uid://ch8yog1ajq3qd" path="res://Ui/ui.gd" id="1_w4ehi"]
-[ext_resource type="Texture2D" uid="uid://cocskih2lpppc" path="res://Sprites/ui_oficina/loja.png" id="2_a2gh4"]
-[ext_resource type="Texture2D" uid="uid://4101gogeykrv" path="res://Sprites/ui_oficina/painel.png" id="4_085eu"]
-[ext_resource type="Texture2D" uid="uid://bumcfegql1it6" path="res://Sprites/ui_oficina/melhoria.png" id="5_cva0a"]
+[ext_resource type="Texture2D" uid="uid://cfbusbcxby0h6" path="res://Sprites/loja_300x1080_borda.png" id="2_w5fk2"]
+[ext_resource type="Texture2D" uid="uid://syr6q0cyb16l" path="res://Sprites/ArtesOficiais/PanelTorrePequeno.png" id="4_q8enj"]
 [ext_resource type="Script" uid="uid://bqo75setf0tx4" path="res://Ui/wave.gd" id="5_dmtmy"]
 [ext_resource type="Texture2D" uid="uid://de3ngx0rufiqe" path="res://Sprites/ui_oficina/alcance.png" id="6_8ergs"]
+[ext_resource type="Texture2D" uid="uid://cm7umy4rtvip" path="res://Sprites/ArtesOficiais/fecharAba].png" id="6_q8enj"]
+[ext_resource type="Texture2D" uid="uid://cibvkjkenould" path="res://Sprites/painel_upgrade_300x500_borda.png" id="7_q8enj"]
 [ext_resource type="Texture2D" uid="uid://cxsqmeijda0hq" path="res://Sprites/ui_oficina/recarga.png" id="7_wy031"]
 [ext_resource type="Texture2D" uid="uid://s12j450fc4tx" path="res://Sprites/ui_oficina/dano.png" id="8_fsgns"]
-[ext_resource type="Texture2D" uid="uid://ul7xjqlcruk2" path="res://Sprites/ui_oficina/fechar.png" id="9_iyhod"]
-[ext_resource type="Texture2D" uid="uid://d26v1vc4ohsen" path="res://Sprites/ui_oficina/venda.png" id="10_w5fk2"]
-[ext_resource type="Texture2D" uid="uid://gvbo47syonxt" path="res://Sprites/ui_oficina/slot.png" id="11_085eu"]
+[ext_resource type="Texture2D" uid="uid://cgg0xsses6r4p" path="res://Sprites/ArtesOficiais/botaoUpgrades.png" id="8_hv3h5"]
+[ext_resource type="Texture2D" uid="uid://ul7xjqlcruk2" path="res://Sprites/ArtesOficiais/fechar.png" id="9_iyhod"]
+[ext_resource type="Texture2D" uid="uid://pgod6pdxtx8o" path="res://Sprites/ArtesOficiais/botaoSell.png" id="11_hv3h5"]
+[ext_resource type="Texture2D" uid="uid://bhl04fj52djs" path="res://Sprites/OficialIcons/Acelerar.png" id="13_hv3h5"]
+[ext_resource type="FontFile" uid="uid://jk86lx6gtrw3" path="res://Font/PixelifySans-Medium.ttf" id="14_wy031"]
+[ext_resource type="Texture2D" uid="uid://5myucpfw3is7" path="res://Sprites/OficialIcons/coração.png" id="15_3ndom"]
+[ext_resource type="Texture2D" uid="uid://8u7l6040r0m0" path="res://Sprites/OficialIcons/dinheiro.png" id="16_5u0xg"]
+[ext_resource type="Texture2D" uid="uid://844da4s7blsj" path="res://Sprites/OficialIcons/demonio.png" id="18_j6j3b"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ougo"]
-texture = ExtResource("2_a2gh4")
+texture = ExtResource("2_w5fk2")
 
 [sub_resource type="GDScript" id="GDScript_bhunq"]
 resource_name = "TowersPanel"
@@ -48,12 +54,36 @@ func _alternar_loja() -> void:
 	animacao.tween_property(self, \"position:x\", destino, 0.25)
 "
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyhod"]
+texture = ExtResource("4_q8enj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w5fk2"]
+texture = ExtResource("4_q8enj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q8enj"]
+texture = ExtResource("4_q8enj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ndom"]
+texture = ExtResource("6_q8enj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(18.892157, 18.892157, 17.624435, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ppr3b"]
+texture = ExtResource("4_q8enj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvofd"]
+bg_color = Color(0.56, 0.93, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e80nj"]
+bg_color = Color(0, 0.69411767, 0, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i515n"]
-texture = ExtResource("4_085eu")
+texture = ExtResource("7_q8enj")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yf5fn"]
 content_margin_left = 12.0
-texture = ExtResource("5_cva0a")
+texture = ExtResource("8_hv3h5")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1esiv"]
 bg_color = Color(0.9019608, 0.21176471, 0, 1)
@@ -85,14 +115,14 @@ corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57qmd"]
 content_margin_left = 12.0
-texture = ExtResource("5_cva0a")
+texture = ExtResource("8_hv3h5")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d0u6y"]
 content_margin_left = 12.0
-texture = ExtResource("5_cva0a")
+texture = ExtResource("8_hv3h5")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_spu50"]
-texture = ExtResource("10_w5fk2")
+texture = ExtResource("11_hv3h5")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i7tns"]
 bg_color = Color(1, 0, 0, 1)
@@ -109,20 +139,8 @@ bg_color = Color(1, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4ehi"]
 bg_color = Color(0.53333336, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
-bg_color = Color(18.892157, 18.892157, 17.624435, 0)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ppr3b"]
-texture = ExtResource("11_085eu")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvofd"]
-bg_color = Color(0.56, 0.93, 0.56, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e80nj"]
-bg_color = Color(0, 0.69411767, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gngh"]
-texture = ExtResource("5_cva0a")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fsgns"]
+texture = ExtResource("8_hv3h5")
 
 [sub_resource type="GDScript" id="GDScript_riqys"]
 script/source = "extends Label
@@ -135,17 +153,17 @@ func _process(delta: float):
 script/source = "extends Label
 
 func _process(delta: float):
-	self.text = \"Gold: \" + str(Game.base_gold) 
+	self.text = \"Coins: \" + str(Game.base_coins) 
 "
 
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
 script = ExtResource("1_w4ehi")
 
 [node name="TowersPanel" type="Panel" parent="." unique_id=1723133889]
-offset_left = 1614.0
-offset_top = 4.0
-offset_right = 1914.0
-offset_bottom = 1082.0
+texture_filter = 1
+offset_left = 1620.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3ougo")
 script = SubResource("GDScript_bhunq")
 
@@ -158,37 +176,93 @@ offset_bottom = 1044.0
 
 [node name="RedTowerPanel" parent="TowersPanel/FlowContainer" unique_id=1109134180 instance=ExtResource("1_qqq2s")]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_iyhod")
 
 [node name="RedTowerPanel2" parent="TowersPanel/FlowContainer" unique_id=1073775327 instance=ExtResource("1_qqq2s")]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_w5fk2")
 
 [node name="RedTowerPanel3" parent="TowersPanel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_q8enj")
 
 [node name="Aba" type="Button" parent="TowersPanel" unique_id=1654048653]
+texture_filter = 1
 layout_mode = 0
 offset_left = -40.0
-offset_top = 24.0
+offset_top = 41.0
 offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_styles/normal = SubResource("StyleBoxTexture_3ndom")
 text = ">"
 
+[node name="StartPanel" type="Panel" parent="." unique_id=210464709]
+offset_left = 1620.0
+offset_top = 1019.0
+offset_right = 1920.0
+offset_bottom = 1079.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="SpeedUp" type="Button" parent="StartPanel" unique_id=815450251]
+texture_filter = 1
+layout_mode = 0
+offset_left = 52.0
+offset_top = 4.0
+offset_right = 108.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
+
+[node name="Sprite2D" type="Sprite2D" parent="StartPanel/SpeedUp" unique_id=1584573927]
+texture_filter = 1
+position = Vector2(27.999918, 26.250004)
+scale = Vector2(1.5624944, 1.3906248)
+texture = ExtResource("13_hv3h5")
+
+[node name="Start" type="Button" parent="StartPanel" unique_id=1071101139]
+texture_filter = 1
+layout_mode = 0
+offset_left = 171.0
+offset_top = 4.0
+offset_right = 227.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
+
+[node name="Label" type="Label" parent="StartPanel/Start" unique_id=1590556905]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 52.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="UpgradePanel" type="Panel" parent="." unique_id=844832204]
-offset_left = 1346.0
-offset_top = 256.0
-offset_right = 1610.0
-offset_bottom = 736.0
+texture_filter = 1
+offset_left = 1304.0
+offset_top = 264.0
+offset_right = 1604.0
+offset_bottom = 764.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i515n")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="UpgradePanel" unique_id=404252627]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 244.0
-offset_bottom = 392.0
+offset_left = 35.0
+offset_top = 33.0
+offset_right = 259.0
+offset_bottom = 405.0
 theme_override_constants/separation = 24
 alignment = 1
 
 [node name="Range" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=2119014097]
+texture_filter = 1
 custom_minimum_size = Vector2(224, 80)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
@@ -204,6 +278,8 @@ offset_left = 68.0
 offset_top = 48.0
 offset_right = 163.0
 offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "10000"
 horizontal_alignment = 1
 
@@ -213,10 +289,13 @@ offset_left = 68.0
 offset_top = 12.0
 offset_right = 163.0
 offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "Range"
 horizontal_alignment = 1
 
 [node name="AttackSpeed" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1259158454]
+texture_filter = 1
 custom_minimum_size = Vector2(224, 80)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
@@ -232,6 +311,8 @@ offset_left = 68.0
 offset_top = 48.0
 offset_right = 163.0
 offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "10000"
 horizontal_alignment = 1
 
@@ -241,9 +322,12 @@ offset_left = 68.0
 offset_top = 12.0
 offset_right = 128.0
 offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "Attack speed"
 
 [node name="Power" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1755220720]
+texture_filter = 1
 custom_minimum_size = Vector2(224, 80)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
@@ -259,6 +343,8 @@ offset_left = 68.0
 offset_top = 48.0
 offset_right = 163.0
 offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "10000"
 horizontal_alignment = 1
 
@@ -268,25 +354,38 @@ offset_left = 68.0
 offset_top = 12.0
 offset_right = 163.0
 offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "Power"
 horizontal_alignment = 1
 
 [node name="Sell" type="Button" parent="UpgradePanel" unique_id=821245887]
+texture_filter = 1
 layout_mode = 1
-offset_left = 20.0
-offset_top = 404.0
-offset_right = 244.0
-offset_bottom = 460.0
+offset_left = 35.0
+offset_top = 401.0
+offset_right = 260.0
+offset_bottom = 461.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_spu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_i7tns")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2gq2s")
+
+[node name="Label" type="Label" parent="UpgradePanel/Sell" unique_id=1771458520]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 221.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("14_wy031")
 text = "SELL"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Title" type="Label" parent="UpgradePanel" unique_id=1470170443]
 layout_mode = 1
 offset_top = 12.0
-offset_right = 264.0
+offset_right = 293.0
 offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("14_wy031")
 theme_override_font_sizes/font_size = 24
 text = "Upgrades"
 horizontal_alignment = 1
@@ -307,102 +406,115 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dmtmy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_w4ehi")
 expand_icon = true
 
-[node name="StartPanel" type="Panel" parent="." unique_id=210464709]
-offset_left = 1620.0
-offset_top = 1019.0
-offset_right = 1920.0
-offset_bottom = 1079.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
-
-[node name="SpeedUp" type="Button" parent="StartPanel" unique_id=815450251]
+[node name="Health" type="Panel" parent="." unique_id=481386842]
 texture_filter = 1
-layout_mode = 0
-offset_left = 52.0
-offset_top = 4.0
-offset_right = 108.0
-offset_bottom = 56.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
-text = "1x"
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -955.0
+offset_top = -535.0
+offset_right = -735.0
+offset_bottom = -455.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxTexture_fsgns")
 
-[node name="Start" type="Button" parent="StartPanel" unique_id=1071101139]
-texture_filter = 1
+[node name="points" type="Label" parent="Health" unique_id=2038082084]
 layout_mode = 0
-offset_left = 171.0
-offset_top = 4.0
-offset_right = 227.0
-offset_bottom = 56.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_ppr3b")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_xvofd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_e80nj")
-text = "Start"
-
-[node name="HealthPanel" type="Panel" parent="." unique_id=1236056939]
-texture_filter = 1
-offset_left = 4.0
-offset_top = 5.0
-offset_right = 299.0
-offset_bottom = 110.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_3gngh")
-
-[node name="Health" type="Label" parent="HealthPanel" unique_id=1652759787]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 22.0
-offset_right = 289.0
-offset_bottom = 133.0
-theme_override_font_sizes/font_size = 39
-text = "Health:
-"
+offset_left = 46.0
+offset_top = 6.0
+offset_right = 214.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 30
+text = "Health:"
+horizontal_alignment = 1
+vertical_alignment = 1
 script = SubResource("GDScript_riqys")
 
-[node name="Sprite2D" type="Sprite2D" parent="HealthPanel" unique_id=1724851979]
-texture_filter = 1
-position = Vector2(51, 54)
+[node name="Sprite2D" type="Sprite2D" parent="Health" unique_id=1807046652]
+position = Vector2(38, 41.333336)
+scale = Vector2(2, 2)
+texture = ExtResource("15_3ndom")
 
-[node name="GoldPanel" type="Panel" parent="." unique_id=881928079]
+[node name="Coins" type="Panel" parent="." unique_id=770075967]
 texture_filter = 1
-offset_left = 402.0
-offset_top = 4.0
-offset_right = 697.0
-offset_bottom = 109.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_3gngh")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -582.0
+offset_top = -534.0
+offset_right = -362.0
+offset_bottom = -454.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxTexture_fsgns")
 
-[node name="Gold" type="Label" parent="GoldPanel" unique_id=503629837]
+[node name="Coins" type="Label" parent="Coins" unique_id=1027874888]
 layout_mode = 0
-offset_left = 95.0
-offset_top = 25.0
-offset_right = 285.0
-offset_bottom = 136.0
-theme_override_font_sizes/font_size = 39
-text = "Gold:
-"
+offset_left = 40.666687
+offset_top = 4.666666
+offset_right = 216.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 35
+text = "Coins:"
+horizontal_alignment = 1
+vertical_alignment = 1
 script = SubResource("GDScript_qqq2s")
 
-[node name="WavePanel" type="Panel" parent="." unique_id=593714906]
-texture_filter = 1
-offset_left = 1238.0
-offset_top = 8.0
-offset_right = 1533.0
-offset_bottom = 113.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_3gngh")
+[node name="Sprite2D" type="Sprite2D" parent="Coins" unique_id=2087008517]
+position = Vector2(38, 41.333336)
+scale = Vector2(2, 2)
+texture = ExtResource("16_5u0xg")
 
-[node name="Wave" type="Label" parent="WavePanel" unique_id=410776889]
+[node name="Wave" type="Panel" parent="." unique_id=1997884326]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 195.0
+offset_top = -534.0
+offset_right = 415.0
+offset_bottom = -454.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxTexture_fsgns")
+
+[node name="Wave" type="Label" parent="Wave" unique_id=582887727]
 layout_mode = 0
-offset_left = 99.0
-offset_top = 24.0
-offset_right = 281.0
-offset_bottom = 135.0
-theme_override_font_sizes/font_size = 39
-text = "Wave:
-"
+offset_left = 39.333374
+offset_top = 6.0
+offset_right = 216.0
+offset_bottom = 75.33333
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 35
+text = "Wave:"
+horizontal_alignment = 1
+vertical_alignment = 1
 script = ExtResource("5_dmtmy")
 
+[node name="Sprite2D" type="Sprite2D" parent="Wave" unique_id=831271928]
+position = Vector2(39.333332, 46.000004)
+scale = Vector2(2, 2)
+texture = ExtResource("18_j6j3b")
+
+[connection signal="pressed" from="StartPanel/SpeedUp" to="." method="_on_speed_up_pressed"]
+[connection signal="pressed" from="StartPanel/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Range" to="." method="_on_range_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/AttackSpeed" to="." method="_on_attack_speed_pressed"]
 [connection signal="pressed" from="UpgradePanel/HBoxContainer/Power" to="." method="_on_power_pressed"]
 [connection signal="pressed" from="UpgradePanel/Sell" to="." method="_on_sell_pressed"]
 [connection signal="pressed" from="UpgradePanel/Close" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="StartPanel/SpeedUp" to="." method="_on_speed_up_pressed"]
-[connection signal="pressed" from="StartPanel/Start" to="." method="_on_start_pressed"]

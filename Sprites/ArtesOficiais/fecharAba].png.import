@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfk4la2yeifwj"
-path="res://.godot/imported/botaoArvoreBranco.png-b4a161a87cf404e53d75100f206eeca0.ctex"
+uid="uid://cm7umy4rtvip"
+path="res://.godot/imported/fecharAba].png-fd93d7ce45b35f82f65dbdaa97964fd1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/botaoArvoreBranco.png"
-dest_files=["res://.godot/imported/botaoArvoreBranco.png-b4a161a87cf404e53d75100f206eeca0.ctex"]
+source_file="res://Sprites/ArtesOficiais/fecharAba].png"
+dest_files=["res://.godot/imported/fecharAba].png-fd93d7ce45b35f82f65dbdaa97964fd1.ctex"]
 
 [params]
 

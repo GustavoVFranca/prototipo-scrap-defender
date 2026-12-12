@@ -29,7 +29,7 @@ func _can_build_here(pos: Vector2) -> bool:
 
 
 func _on_gui_input(event: InputEvent):
-	if Game.base_gold < COST:
+	if Game.base_coins < COST:
 		return
 
 	# CLICOU COM O MOUSE
@@ -71,7 +71,7 @@ func _on_gui_input(event: InputEvent):
 
 				nova.global_position = event.global_position
 				nova.get_node("Area").hide()
-				Game.base_gold -= COST
+				Game.base_coins -= COST
 
 			ghost.queue_free()
 			ghost = null
