@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://684mcm264rgk"]
+
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="Data"]
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="Level"]
+[ext_resource type="Resource" uid="uid://crgqip3kg10up" path="res://Upgrades/starting_coins.tres" id="Parent"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("Level")
+bonus = 10.0
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("Level")
+cost = 2
+bonus = 20.0
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("Level")
+cost = 4
+bonus = 35.0
+
+[resource]
+script = ExtResource("Data")
+id = &"upgrade_discount"
+title = "Upgrade Discount"
+description = "Spend less gold on tower upgrades."
+prerequisite = ExtResource("Parent")
+levels = Array[ExtResource("Level")]([SubResource("L0"), SubResource("L1"), SubResource("L2")])
+bonus_text = "{bonus}% cheaper tower upgrades"

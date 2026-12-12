@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://ddhjecgwx6orv"]
+
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="Data"]
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="Level"]
+[ext_resource type="Resource" uid="uid://cyae8vsga8qnl" path="res://Upgrades/double_shot.tres" id="Parent"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("Level")
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("Level")
+cost = 2
+bonus = 3.0
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("Level")
+cost = 4
+bonus = 6.0
+
+[resource]
+script = ExtResource("Data")
+id = &"tower_damage"
+title = "Tower Damage"
+description = "Increase the damage of the shots."
+prerequisite = ExtResource("Parent")
+levels = Array[ExtResource("Level")]([SubResource("L0"), SubResource("L1"), SubResource("L2")])
+bonus_text = "+{bonus} damage per shot"

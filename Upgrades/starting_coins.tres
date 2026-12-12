@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://crgqip3kg10up"]
+
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="1_u5heu"]
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="2_e5k4g"]
+
+[sub_resource type="Resource" id="Resource_w5olx"]
+script = ExtResource("1_u5heu")
+bonus = 10.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[sub_resource type="Resource" id="Resource_8nii6"]
+script = ExtResource("1_u5heu")
+cost = 2
+bonus = 15.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[sub_resource type="Resource" id="Resource_tqdkh"]
+script = ExtResource("1_u5heu")
+cost = 4
+bonus = 25.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[resource]
+script = ExtResource("2_e5k4g")
+id = &"upgrade_base_coins"
+title = "Starting Coins"
+description = "Increases coins at the start of the stage."
+levels = Array[ExtResource("1_u5heu")]([SubResource("Resource_w5olx"), SubResource("Resource_8nii6"), SubResource("Resource_tqdkh")])
+bonus_text = "+{bonus} starting coins"
+metadata/_custom_type_script = "uid://c5dryprxnt4rl"

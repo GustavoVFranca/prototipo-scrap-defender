@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://0ar2in6gkaxh"]
+
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="Data"]
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="Level"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("Level")
+bonus = 2.0
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("Level")
+cost = 2
+bonus = 5.0
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("Level")
+cost = 4
+bonus = 9.0
+
+[resource]
+script = ExtResource("Data")
+id = &"base_health"
+title = "Base Health"
+description = "Start each stage with more health."
+levels = Array[ExtResource("Level")]([SubResource("L0"), SubResource("L1"), SubResource("L2")])
+bonus_text = "+{bonus} max health"

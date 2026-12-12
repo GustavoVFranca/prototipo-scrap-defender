@@ -1,27 +1,24 @@
 extends Node
 
-var base_gold = 100 
+const DEFAULT_COINS = 50
+var base_coins = DEFAULT_COINS
 var base_health = 20 
 var current_wave = 0
 
-#variaveis da skill tree
+var skill_points = 3
 
-var upgrade_base_gold = {"vallue": 0,"unlocked": false}
-var upgrade_base_health = {"vallue": 0,"unlocked": false}
+var upgrade_levels = {}
 
-var discount_on_towers = {"vallue": 0,"unlocked": false}
-var discount_on_upgrades = {"vallue": 0,"unlocked": false}
+func get_upgrade_bonus(upgrade: UpgradeData) -> float:
+	var level: int = upgrade_levels.get(upgrade.id, 0)
 
-var upgrade_gold_drops = {"vallue": 0,"unlocked": false}
+	if level == 0:
+		return 0.0
 
-#upgrades das torres base
-var upgrade_default_attackspeed = {"vallue": 0,"unlocked": false}
-var upgrade_default_range = {"vallue": 0,"unlocked": false} 
-var upgrade_default_damage = {"vallue": 0,"unlocked": false}
-
+	return upgrade.levels[level - 1].bonus
+	
 func _process(delta):
 	if base_health <= 0:
 		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 	if current_wave == 11:
 		pass
-	

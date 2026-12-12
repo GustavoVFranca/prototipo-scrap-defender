@@ -12,9 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://ul7xjqlcruk2" path="res://Sprites/ui_oficina/fechar.png" id="9_iyhod"]
 [ext_resource type="Texture2D" uid="uid://d26v1vc4ohsen" path="res://Sprites/ui_oficina/venda.png" id="10_w5fk2"]
 [ext_resource type="Texture2D" uid="uid://gvbo47syonxt" path="res://Sprites/ui_oficina/slot.png" id="11_085eu"]
-[ext_resource type="Texture2D" uid="uid://do7cp683t4ahw" path="res://Sprites/ui_oficina/vida.png" id="12_wy031"]
-[ext_resource type="Texture2D" uid="uid://cl3w5cwjx7jha" path="res://Sprites/ui_oficina/ouro.png" id="13_fsgns"]
-[ext_resource type="Texture2D" uid="uid://hnvy3ws5mbhd" path="res://Sprites/ui_oficina/onda.png" id="14_iyhod"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ougo"]
 texture = ExtResource("2_a2gh4")
@@ -131,14 +128,14 @@ texture = ExtResource("5_cva0a")
 script/source = "extends Label
 
 func _process(delta: float):
-	self.text = \"Health: \" + str(Game.health) 
+		self.text = \"Health: \" + str(Game.base_health) 
 "
 
 [sub_resource type="GDScript" id="GDScript_qqq2s"]
 script/source = "extends Label
 
 func _process(delta: float):
-	self.text = \"Gold: \" + str(Game.gold) 
+	self.text = \"Gold: \" + str(Game.base_gold) 
 "
 
 [node name="UI" type="CanvasLayer" unique_id=1499060151]
@@ -363,7 +360,6 @@ script = SubResource("GDScript_riqys")
 [node name="Sprite2D" type="Sprite2D" parent="HealthPanel" unique_id=1724851979]
 texture_filter = 1
 position = Vector2(51, 54)
-texture = ExtResource("12_wy031")
 
 [node name="GoldPanel" type="Panel" parent="." unique_id=881928079]
 texture_filter = 1
@@ -372,11 +368,6 @@ offset_top = 4.0
 offset_right = 697.0
 offset_bottom = 109.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3gngh")
-
-[node name="Sprite2D" type="Sprite2D" parent="GoldPanel" unique_id=1773236179]
-texture_filter = 1
-position = Vector2(51, 54)
-texture = ExtResource("13_fsgns")
 
 [node name="Gold" type="Label" parent="GoldPanel" unique_id=503629837]
 layout_mode = 0
@@ -396,11 +387,6 @@ offset_top = 8.0
 offset_right = 1533.0
 offset_bottom = 113.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_3gngh")
-
-[node name="Sprite2D" type="Sprite2D" parent="WavePanel" unique_id=797184287]
-texture_filter = 1
-position = Vector2(51, 54)
-texture = ExtResource("14_iyhod")
 
 [node name="Wave" type="Label" parent="WavePanel" unique_id=410776889]
 layout_mode = 0

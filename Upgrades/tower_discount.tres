@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://dlrua0mgx48mv"]
+
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="1_ijei0"]
+[ext_resource type="Resource" uid="uid://crgqip3kg10up" path="res://Upgrades/starting_coins.tres" id="2_a7ni2"]
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="2_pbucq"]
+
+[sub_resource type="Resource" id="Resource_a7ni2"]
+script = ExtResource("1_ijei0")
+cost = 2
+bonus = 10.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[sub_resource type="Resource" id="Resource_pp2n5"]
+script = ExtResource("1_ijei0")
+cost = 3
+bonus = 15.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[sub_resource type="Resource" id="Resource_g118i"]
+script = ExtResource("1_ijei0")
+cost = 5
+bonus = 20.0
+metadata/_custom_type_script = "uid://le7bdxgeilyw"
+
+[resource]
+script = ExtResource("2_pbucq")
+id = &"discount_on_towers"
+title = "Tower discount"
+description = "Reduces the gold cost to build towers."
+prerequisite = ExtResource("2_a7ni2")
+levels = Array[ExtResource("1_ijei0")]([SubResource("Resource_a7ni2"), SubResource("Resource_pp2n5"), SubResource("Resource_g118i")])
+bonus_text = "{bonus}% cheaper towers"
+metadata/_custom_type_script = "uid://c5dryprxnt4rl"

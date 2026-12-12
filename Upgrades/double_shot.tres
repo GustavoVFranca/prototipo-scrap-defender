@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cyae8vsga8qnl"]
+
+[ext_resource type="Script" uid="uid://c5dryprxnt4rl" path="res://Upgrades/UpgradeData.gd" id="Data"]
+[ext_resource type="Script" uid="uid://le7bdxgeilyw" path="res://Upgrades/UpgradeLevel.gd" id="Level"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("Level")
+cost = 2
+bonus = 3.0
+
+[resource]
+script = ExtResource("Data")
+id = &"double_shot"
+title = "Double Shot"
+description = "Each shot has a 7% chance to fire a second shot."
+levels = Array[ExtResource("Level")]([SubResource("L0")])
+bonus_text = "{bonus}% chance to fire a second shot"

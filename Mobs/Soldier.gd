@@ -22,7 +22,7 @@ func _process(delta):
 		death()
 		
 	if Health <= 0:
-		Game.gold += 1
+		Game.base_gold += 1
 		death()
 	
 	update_sprite(delta)
