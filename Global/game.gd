@@ -1,38 +1,48 @@
 extends Node
 
+signal run_won
+signal run_lost
+
 const DEFAULT_COINS = 50
+const DEFAULT_HEALTH = 20
+
 var base_coins = DEFAULT_COINS
-var base_health
-var max_health = 20
+var base_health = DEFAULT_HEALTH
+var max_health = DEFAULT_HEALTH
 var current_wave = 0
-
 var skill_points = 3
-
 var upgrade_levels = {}
+var run_over = false
+var last_waves = 0
+var last_earned = 0
 
 func start_run():
-	max_health = 20 + int(get_upgrade_bonus(preload("res://Upgrades/base_health.tres")))
+	max_health = DEFAULT_HEALTH + int(get_upgrade_bonus(preload("res://Upgrades/base_health.tres")))
 	base_health = max_health
-	base_coins = 50 + int(get_upgrade_bonus(preload("res://Upgrades/starting_coins.tres")))
+	base_coins = DEFAULT_COINS + int(get_upgrade_bonus(preload("res://Upgrades/starting_coins.tres")))
 	current_wave = 0
+	run_over = false
 	Engine.time_scale = 1.0
 
-func give_kill_reward(drop: int):
+func win():
+	if run_over:
+		return
+	run_over = true
+	run_won.emit()
+
+func kill_reward(drop: int):
 	base_coins += drop + int(get_upgrade_bonus(preload("res://Upgrades/enemy_drop.tres")))
-	
+
 func discount(price: int, upgrade: UpgradeData):
 	return roundi(price * (1 - get_upgrade_bonus(upgrade) / 100.0))
 
 func get_upgrade_bonus(upgrade: UpgradeData) -> float:
 	var level: int = upgrade_levels.get(upgrade.id, 0)
-
 	if level == 0:
 		return 0.0
-
 	return upgrade.levels[level - 1].bonus
-	
-func _process(delta):
-	if max_health <= 0:
-		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
-	if current_wave == 11:
-		pass
+
+func _process(_delta):
+	if not run_over and base_health <= 0:
+		run_over = true
+		run_lost.emit()

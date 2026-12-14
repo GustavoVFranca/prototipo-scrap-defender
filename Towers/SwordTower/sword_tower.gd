@@ -16,6 +16,7 @@ var towerVallue = BUILD_COST
 var level_range = 0
 var level_power = 0
 var level_speed = 0
+var armor_pierce = 0.0
 
 var reload = 0
 var range = 400

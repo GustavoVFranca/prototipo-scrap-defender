@@ -4,6 +4,7 @@ var target_node: Node2D
 var speed = 800
 
 var bulletDamage
+var armor_pierce = 0.0
 @onready var sword = $Sword
 
 func _physics_process(_delta):
@@ -18,7 +19,5 @@ func _physics_process(_delta):
 
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("enemies"):
-		body.Health -= bulletDamage
+		body.take_damage(bulletDamage, armor_pierce)
 		queue_free()
-	
-	
