@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgisoqt1wp6h6"]
 
-[ext_resource type="Texture2D" uid="uid://5ci1gaml7md4" path="res://Sprites/Mobs/veterano.png" id="1_isjpr"]
 [ext_resource type="Script" uid="uid://bn17q7c757oqy" path="res://Mobs/VeteranSoldier.gd" id="1_jiwrk"]
+[ext_resource type="Texture2D" uid="uid://67sr5b3vkbi6" path="res://Sprites/MobsOficial/veterano.png" id="2_jiwrk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qg3ug"]
 radius = 12.110726
@@ -13,7 +13,7 @@ script = ExtResource("1_jiwrk")
 [node name="VeteranSoldierSprite" type="Sprite2D" parent="." unique_id=1567560842]
 texture_filter = 1
 scale = Vector2(1.8, 1.8)
-texture = ExtResource("1_isjpr")
+texture = ExtResource("2_jiwrk")
 hframes = 8
 vframes = 8
 

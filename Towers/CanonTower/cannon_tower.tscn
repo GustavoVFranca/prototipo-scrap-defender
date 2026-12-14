@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://bgc1ab6gwqcyy"]
+
+[ext_resource type="Script" uid="uid://ke7pxxwt5cn1" path="res://Towers/CanonTower/cannon_tower.gd" id="1_tmebq"]
+[ext_resource type="Texture2D" uid="uid://cc51rkqunq5ex" path="res://Sprites/TorresOficiais/torre2_clean_base.png" id="2_tmebq"]
+[ext_resource type="Texture2D" uid="uid://d3ni5p7qmyg3u" path="res://Sprites/TorresOficiais/torre2_clean_cabeca.png" id="3_drcyq"]
+[ext_resource type="Script" uid="uid://dqen8narisjc5" path="res://Towers/SwordTower/range_circle.gd" id="4_bbgc7"]
+[ext_resource type="Script" uid="uid://c4oqe7n1w5w75" path="res://Towers/SwordTower/reload_bar.gd" id="5_g4ssp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(87, 74)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+resource_local_to_scene = true
+radius = 400.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvtxy"]
+size = Vector2(84, 95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5loka"]
+bg_color = Color(1, 0, 0.003921569, 1)
+corner_radius_top_left = 450
+corner_radius_top_right = 450
+corner_radius_bottom_right = 450
+corner_radius_bottom_left = 450
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qr0ht"]
+bg_color = Color(0.9490196, 0.02745098, 0.007843138, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sn0t7"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="Tower" type="StaticBody2D" unique_id=76798734]
+scale = Vector2(1.3, 1.3)
+input_pickable = true
+script = ExtResource("1_tmebq")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=1425219354]
+texture_filter = 1
+position = Vector2(0, 11)
+scale = Vector2(2, 2)
+texture = ExtResource("2_tmebq")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=432445774]
+texture_filter = 1
+position = Vector2(1, -11)
+scale = Vector2(2, 2)
+texture = ExtResource("3_drcyq")
+offset = Vector2(0, 8)
+vframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=659046952]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="Aim" type="Marker2D" parent="." unique_id=734821068]
+position = Vector2(44, -19)
+
+[node name="Tower" type="Area2D" parent="." unique_id=542325622]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=805128767]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_riqys")
+script = ExtResource("4_bbgc7")
+
+[node name="TowerDetector" type="Area2D" parent="." unique_id=1640519611]
+process_mode = 3
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerDetector" unique_id=399608264]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_hvtxy")
+
+[node name="BulletContainer" type="Node" parent="." unique_id=780484829]
+
+[node name="Area" type="Panel" parent="." unique_id=565044650]
+modulate = Color(0, 0, 1, 0.3529412)
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5loka")
+
+[node name="Upgrade" type="Node" parent="." unique_id=2088972505]
+
+[node name="ReloadBar" type="ProgressBar" parent="Upgrade" unique_id=383122101]
+visible = false
+offset_left = -57.0
+offset_top = -105.0
+offset_right = 56.0
+offset_bottom = -90.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qr0ht")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sn0t7")
+value = 50.0
+show_percentage = false
+script = ExtResource("5_g4ssp")
+
+[node name="Timer" type="Timer" parent="Upgrade/ReloadBar" unique_id=269552891]
+wait_time = 2.0
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="body_entered" from="Tower" to="." method="_on_tower_body_entered"]
+[connection signal="body_exited" from="Tower" to="." method="_on_tower_body_exited"]
+[connection signal="timeout" from="Upgrade/ReloadBar/Timer" to="." method="_on_timer_timeout"]

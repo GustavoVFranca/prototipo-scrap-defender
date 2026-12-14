@@ -1,7 +1,7 @@
 extends Panel
 
 @onready var tower = preload("res://Towers/SwordTower/sword_tower.tscn")
-
+@onready var tower_price = $TowerPrice
 const RedTower = preload("res://Towers/SwordTower/sword_tower.gd")
 const COST = RedTower.BUILD_COST
 const DISCOUNT = preload("res://Upgrades/tower_discount.tres")
@@ -10,7 +10,9 @@ const UI_LIMIT_X = 1620
 var build_image: Image
 var ghost: Node2D = null
 
-
+func _ready():
+	atualizar_preco()
+	
 func _cost() -> int:
 	return Game.discount(COST, DISCOUNT)
 
@@ -79,3 +81,6 @@ func _on_gui_input(event: InputEvent):
 
 			ghost.queue_free()
 			ghost = null
+			
+func atualizar_preco():
+		tower_price.text = str(_cost())

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3m4d0is4ohsh"]
 
 [ext_resource type="Script" uid="uid://cvc5f8pg856lr" path="res://Mobs/Soldier.gd" id="1_pe5hr"]
-[ext_resource type="Texture2D" uid="uid://6o1j71eh86fj" path="res://Sprites/Mobs/soldado_fogo.png" id="2_ajlnx"]
+[ext_resource type="Texture2D" uid="uid://bt2c1vw144eqd" path="res://Sprites/MobsOficial/soldado_fogo.png" id="2_pe5hr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qg3ug"]
 
@@ -12,7 +12,7 @@ script = ExtResource("1_pe5hr")
 [node name="SoldierSprite" type="Sprite2D" parent="." unique_id=1567560842]
 texture_filter = 1
 scale = Vector2(1.7, 1.7)
-texture = ExtResource("2_ajlnx")
+texture = ExtResource("2_pe5hr")
 hframes = 8
 vframes = 8
 

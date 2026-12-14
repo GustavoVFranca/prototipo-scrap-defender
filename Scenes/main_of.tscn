@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://y1lm0cb2t8wo" path="res://Scenes/Level.tscn" id="1_7ipjm"]
 [ext_resource type="PackedScene" uid="uid://b3ibg3wfoj41i" path="res://Ui/ui.tscn" id="2_h23wx"]
 [ext_resource type="Script" uid="uid://tmy47lmavk38" path="res://Stages/path_spawner.gd" id="3_7ipjm"]
+[ext_resource type="PackedScene" uid="uid://d24tbj4ps4b6v" path="res://Ui/end_scream.tscn" id="4_h23wx"]
 
 [node name="MainOf" type="Node2D" unique_id=579672548]
 
@@ -16,5 +17,7 @@
 script = ExtResource("3_7ipjm")
 
 [node name="Timer" type="Timer" parent="PathSpawner" unique_id=416639673]
+
+[node name="EndScream" parent="." unique_id=899449056 instance=ExtResource("4_h23wx")]
 
 [connection signal="timeout" from="PathSpawner/Timer" to="PathSpawner" method="_on_timer_timeout"]

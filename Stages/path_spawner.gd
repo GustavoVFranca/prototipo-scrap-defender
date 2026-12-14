@@ -48,6 +48,14 @@ const WAVES = [
 	[{"top": RealGuard, "bottom": RealGuard, "times": 3},
 	{"top": VeteranSoldier, "bottom": VeteranSoldier, "times": 1}, 
 	{"top": Soldier, "bottom": Soldier, "times": 3}],
+	# wave 11
+	[{"top": RealGuard, "bottom": RealGuard, "times": 4},
+	{"top": VeteranSoldier, "bottom": VeteranSoldier, "times": 2},
+	{"top": Soldier, "bottom": Soldier, "times": 2}],
+	#wave 12
+	[{"top": RealGuard, "bottom": RealGuard, "times": 4},
+	{"top": VeteranSoldier, "bottom": VeteranSoldier, "times": 3},
+	{"top": Soldier, "bottom": Soldier, "times": 3}]
 	]
 
 @onready var top_path: Path2D = $"../level2/TopPath"
@@ -114,4 +122,4 @@ func check_wave_finished():
 		
 		var every = int(Game.get_upgrade_bonus(preload("res://Upgrades/health_regen.tres")))
 		if every > 0 and Game.current_wave % every == 0:
-			Game.base_health = mini(Game.base_health + 3, Game.max_health)
+			Game.base_health = mini(Game.base_health + 3, Game.max_base_health)

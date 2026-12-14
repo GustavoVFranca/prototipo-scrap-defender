@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="L0"]
 script = ExtResource("Level")
 cost = 2
-bonus = 3.0
+bonus = 7.0
 
 [resource]
 script = ExtResource("Data")

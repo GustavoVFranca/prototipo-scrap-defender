@@ -1,8 +1,8 @@
 extends Enemy
 
 func _init():
-	speed = 150.0
-	Health = 20.0
-	coin_drop = 3
-	damage = 3
-	armor = 0.15
+	speed = 105.0
+	base_health = 16
+	coin_drop = 5
+	damage = 2
+	armor = 0.1

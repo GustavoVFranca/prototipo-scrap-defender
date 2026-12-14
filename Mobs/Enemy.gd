@@ -6,7 +6,7 @@ const CLOCKWISE = true
 const ANIM_FPS = 10.0
 
 @export var speed: float = 100.0
-var Health: float = 10.0
+var base_health: float = 10.0
 var coin_drop = 1
 var damage = 1
 var armor = 0.0
@@ -23,11 +23,12 @@ func _process(delta):
 
 	if follow.progress_ratio >= 1.0:
 		Game.base_health -= damage
+		Game.damage_taken += damage
 		die()
 		return
 
-	if Health <= 0:
-		Game.give_kill_reward(coin_drop)
+	if base_health <= 0:
+		Game.kill_reward(coin_drop)
 		die()
 		return
 
@@ -35,7 +36,7 @@ func _process(delta):
 
 func take_damage(amount: float, pierce: float = 0.0) -> void:
 	var eff_armor = clampf(armor - pierce, 0.0, 0.9)
-	Health -= amount * (1.0 - eff_armor)
+	base_health -= amount * (1.0 - eff_armor)
 
 func update_sprite(delta: float) -> void:
 	if not has_last:

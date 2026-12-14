@@ -26,6 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://c8jqs8mlhx5wr" path="res://Sprites/OficialIcons/BALA X2.png" id="20_m5jn4"]
 [ext_resource type="Texture2D" uid="uid://cylpsxr256j2v" path="res://Sprites/OficialIcons/velocidade.png" id="23_kwb2o"]
 [ext_resource type="Texture2D" uid="uid://d3b86aoclsps6" path="res://Sprites/OficialIcons/força.png" id="26_klox0"]
+[ext_resource type="Texture2D" uid="uid://boneo0plvlkyv" path="res://Sprites/ArtesOficiais/BotaoMenuInicial.png" id="27_1q8ds"]
+[ext_resource type="Texture2D" uid="uid://cy3rir02q2qg1" path="res://Sprites/OficialIcons/Home-export.png" id="28_1q8ds"]
+[ext_resource type="Texture2D" uid="uid://bc1e1ekwoj3si" path="res://Sprites/OficialIcons/play.png" id="29_6yadu"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6cnte"]
 texture = ExtResource("3_neqmh")
@@ -96,6 +99,24 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxg5e"]
+texture = ExtResource("27_1q8ds")
+
+[sub_resource type="GDScript" id="GDScript_3ndom"]
+resource_name = "play"
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="SkillTree" type="Control" unique_id=1474472583]
 layout_mode = 3
@@ -364,6 +385,37 @@ autowrap_mode = 3
 width = 3.0
 default_color = Color(0.3553136, 0.35531354, 0.35531357, 1)
 
+[node name="Menu" type="Button" parent="." unique_id=1291537491]
+texture_filter = 1
+layout_mode = 0
+offset_left = 33.0
+offset_top = 973.0
+offset_right = 88.0
+offset_bottom = 1028.0
+scale = Vector2(1.5, 1.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_qxg5e")
+
+[node name="Sprite2D" type="Sprite2D" parent="Menu" unique_id=911661361]
+position = Vector2(28.16668, 28.000015)
+scale = Vector2(1.4479163, 1.3750011)
+texture = ExtResource("28_1q8ds")
+
+[node name="play" type="Button" parent="." unique_id=1358295241]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1790.0
+offset_top = 965.0
+offset_right = 1845.0
+offset_bottom = 1020.0
+scale = Vector2(1.5, 1.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_qxg5e")
+script = SubResource("GDScript_3ndom")
+
+[node name="Sprite2D" type="Sprite2D" parent="play" unique_id=1820658118]
+position = Vector2(27.333344, 28.666683)
+scale = Vector2(1.4479163, 1.3750011)
+texture = ExtResource("29_6yadu")
+
 [connection signal="mouse_entered" from="BaseGoldB" to="BaseGoldB" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="BaseGoldB" to="BaseGoldB" method="_on_mouse_exited"]
 [connection signal="pressed" from="BaseGoldB" to="BaseGoldB" method="_on_pressed"]
@@ -394,3 +446,5 @@ default_color = Color(0.3553136, 0.35531354, 0.35531357, 1)
 [connection signal="mouse_entered" from="Damage" to="Damage" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Damage" to="Damage" method="_on_mouse_exited"]
 [connection signal="pressed" from="Damage" to="Damage" method="_on_pressed"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

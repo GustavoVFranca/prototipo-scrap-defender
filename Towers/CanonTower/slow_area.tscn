@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://fedltxrbviic"]
+
+[ext_resource type="Script" uid="uid://by4b6rx0kyymg" path="res://Towers/CanonTower/slow_area.gd" id="1_nloig"]
+[ext_resource type="Texture2D" uid="uid://bbn5h85okb4g2" path="res://Sprites/ArtesOficiais/terremoto.png" id="2_tg10u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sw83t"]
+
+[node name="SlowArea" type="Area2D" unique_id=1991886955]
+modulate = Color(0.4745098, 0.3137255, 0.16862746, 0.39215687)
+script = ExtResource("1_nloig")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978471846]
+shape = SubResource("CircleShape2D_sw83t")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1807484437]
+z_index = -1
+color = Color(0.4745098, 0.3137255, 0.16862746, 0.39215687)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1187201234]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_tg10u")

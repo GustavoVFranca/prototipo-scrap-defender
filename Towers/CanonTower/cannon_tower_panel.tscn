@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dybutbevnlnjc"]
+
+[ext_resource type="Texture2D" uid="uid://syr6q0cyb16l" path="res://Sprites/ArtesOficiais/PanelTorrePequeno.png" id="1_rfakp"]
+[ext_resource type="Script" uid="uid://bvrophtyxjjq3" path="res://Towers/CanonTower/cannon_tower_panel.gd" id="2_kjyxc"]
+[ext_resource type="Texture2D" uid="uid://d1l43cwv3n6aa" path="res://Sprites/TorresOficiais/icone_torre2.png" id="3_kjyxc"]
+[ext_resource type="Texture2D" uid="uid://8u7l6040r0m0" path="res://Sprites/OficialIcons/dinheiro.png" id="4_qtm8r"]
+[ext_resource type="FontFile" uid="uid://7tthb2ttqgf1" path="res://Font/PixeloidSans-Bold.ttf" id="5_sxvne"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfh8d"]
+texture = ExtResource("1_rfakp")
+
+[node name="CannonTowerPanel" type="Panel" unique_id=1109134180]
+texture_filter = 1
+custom_minimum_size = Vector2(140, 140)
+offset_right = 140.0
+offset_bottom = 144.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nfh8d")
+script = ExtResource("2_kjyxc")
+
+[node name="CannonTowerIcon" type="Sprite2D" parent="." unique_id=1921920728]
+texture_filter = 1
+position = Vector2(69, 63.000008)
+scale = Vector2(1.84375, 1.875)
+texture = ExtResource("3_kjyxc")
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=137172007]
+texture_filter = 1
+position = Vector2(95, 120)
+texture = ExtResource("4_qtm8r")
+
+[node name="TowerPrice" type="Label" parent="." unique_id=1751773932]
+texture_filter = 1
+layout_mode = 0
+offset_left = 40.0
+offset_top = 101.0
+offset_right = 76.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("5_sxvne")
+theme_override_font_sizes/font_size = 30
+text = "10"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

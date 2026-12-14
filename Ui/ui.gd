@@ -1,66 +1,81 @@
 extends CanvasLayer
 
-var torre_selecionada
-var torre_antes_do_clique = null
+const LEVEL_OFF = preload("res://Sprites/TorresOficiais/upgrade_off.png.png")
+const LEVEL_ON = preload("res://Sprites/TorresOficiais/upgrade_on.png.png")
 
-func atualizar_painel():
-	var botoes = $UpgradePanel/HBoxContainer
-	botoes.get_node("Range/Label").text = str(torre_selecionada.range)
-	botoes.get_node("Power/Label").text = str(torre_selecionada.bulletDamage)
-	botoes.get_node("AttackSpeed/Label").text = "%.1f s" % torre_selecionada.timer.wait_time
-	
-func showUpgradeUi() -> void:
-	get_node("UpgradePanel").show()
+@onready var painel = $UpgradePanel
+
+var torre_selecionada
+var torre_antes_do_clique
+
 
 func _ready() -> void:
-	get_node("UpgradePanel").hide()
+	painel.hide()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func reload_panel() -> void:
+	var caminhos = torre_selecionada.UPGRADES.keys()
 
-func selecionar_torre(torre):
+	for i in 3:
+		var caminho = caminhos[i]
+		var dados = torre_selecionada.UPGRADES[caminho]
+		var custo = torre_selecionada.get_path_cost(caminho)
+		var nivel = torre_selecionada.get_path_level(caminho)
+		var n = str(i + 1)
+		var botao = painel.get_node(n + "Buy")
+
+		painel.get_node(n + "Info/Description").text = torre_selecionada.get_description(caminho)
+		painel.get_node(n + "Info/Title").text = "MAX" if custo < 0 else "%d coins" % custo
+		botao.get_node("Sprite2D").texture = dados[1]
+		botao.disabled = not torre_selecionada.can_buy_path_upgrade(caminho)
+
+		for j in 3:
+			painel.get_node(n + "Levels/Level" + str(j + 1)).texture = LEVEL_ON if j < nivel else LEVEL_OFF
+
+func comprar_upgrade(indice: int) -> void:
+	torre_selecionada.buy_upgrade(torre_selecionada.UPGRADES.keys()[indice])
+	reload_panel()
+
+
+func _on_ricochet_buy_pressed() -> void:
+	comprar_upgrade(0)
+
+
+func _on_damage_buy_pressed() -> void:
+	comprar_upgrade(1)
+
+
+func _on_penetration_buy_pressed() -> void:
+	comprar_upgrade(2)
+
+
+func selecionar_torre(torre) -> void:
 	if torre == torre_antes_do_clique:
 		return
-	if is_instance_valid(torre_selecionada):
-		torre_selecionada.mostrar_alcance(false)
-	
+
 	torre_selecionada = torre
-	atualizar_painel()
-	torre_selecionada.mostrar_alcance(true)
-	showUpgradeUi()
-	
+	torre.mostrar_alcance(true)
+	reload_panel()
+	painel.show()
+
+
 func desselecionar_torre() -> void:
 	if is_instance_valid(torre_selecionada):
 		torre_selecionada.mostrar_alcance(false)
 
 	torre_selecionada = null
-	$UpgradePanel.hide()
-	
-func _on_range_pressed():
-	if is_instance_valid(torre_selecionada):
-		torre_selecionada.upgrade_range()
-		$UpgradePanel/HBoxContainer/Range/Label.text = str(torre_selecionada.range)
-		
-func _on_power_pressed():
-	if is_instance_valid(torre_selecionada):
-		torre_selecionada.upgrade_power()
-		atualizar_painel()
+	painel.hide()
 
-func _on_attack_speed_pressed():
-	if is_instance_valid(torre_selecionada):
-		torre_selecionada.upgrade_attack_speed()
-		atualizar_painel()
-		
+
 func _on_button_pressed() -> void:
 	desselecionar_torre()
-	
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			torre_antes_do_clique = torre_selecionada
-			desselecionar_torre()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		torre_antes_do_clique = torre_selecionada
+		desselecionar_torre()
+
 
 func _on_sell_pressed() -> void:
 	torre_selecionada.sell_tower()
@@ -72,12 +87,4 @@ func _on_start_pressed() -> void:
 
 
 func _on_speed_up_pressed() -> void:
-	if Engine.time_scale == 1.0:
-		Engine.time_scale = 2.0
-		
-	elif Engine.time_scale == 2:
-		Engine.time_scale = 3.0
-		
-	else:
-		Engine.time_scale = 1.0	
-		
+	Engine.time_scale = fmod(Engine.time_scale, 3.0) + 1.0

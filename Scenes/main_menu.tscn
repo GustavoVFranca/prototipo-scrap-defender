@@ -12,8 +12,7 @@ resource_name = "PlayScript"
 script/source = "extends Button
 
 func _on_pressed() -> void:
-	Game.start_run()
-	get_tree().change_scene_to_file(\"res://Scenes/main_of.tscn\")
+	get_tree().change_scene_to_file(\"res://Scenes/skilltree_ui.tscn\")
 "
 
 [sub_resource type="GDScript" id="GDScript_h8f2l"]

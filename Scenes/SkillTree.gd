@@ -1,5 +1,6 @@
 extends Control
 var button
+const MAIN_MENU = "res://Scenes/main_menu.tscn"
 
 func _ready():
 	hide_buttons()
@@ -80,3 +81,13 @@ func lines():
 				line.add_point(line.to_local(start))
 				line.add_point(line.to_local(end))
 				break
+
+func _on_play_pressed() -> void:
+	Game.start_run()
+	get_tree().change_scene_to_file("res://Scenes/main_of.tscn")
+
+
+func _on_menu_pressed() -> void:
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file(MAIN_MENU)

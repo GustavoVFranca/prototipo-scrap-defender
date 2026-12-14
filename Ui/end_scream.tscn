@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://d24tbj4ps4b6v"]
+
+[ext_resource type="Texture2D" uid="uid://b6bipqn45sjhu" path="res://Sprites/ArtesOficiais/vitoria_3_estrelas.png" id="1_al83f"]
+[ext_resource type="FontFile" uid="uid://7tthb2ttqgf1" path="res://Font/PixeloidSans-Bold.ttf" id="2_qwgej"]
+[ext_resource type="Texture2D" uid="uid://boneo0plvlkyv" path="res://Sprites/ArtesOficiais/BotaoMenuInicial.png" id="3_oock5"]
+[ext_resource type="Texture2D" uid="uid://ddhtodpc88tng" path="res://Sprites/OficialIcons/voltar.png" id="4_oock5"]
+[ext_resource type="Texture2D" uid="uid://cy3rir02q2qg1" path="res://Sprites/OficialIcons/Home-export.png" id="5_oock5"]
+
+[sub_resource type="GDScript" id="GDScript_3ndom"]
+resource_name = "EndScream"
+script/source = "extends CanvasLayer
+
+const MAIN_MENU = \"res://Scenes/main_menu.tscn\"
+
+const LOSE_ICON = preload(\"res://Sprites/ArtesOficiais/derrota.png\")
+const WIN_ICONS = [
+	preload(\"res://Sprites/ArtesOficiais/vitoria_1_estrela.png\"),
+	preload(\"res://Sprites/ArtesOficiais/vitoria_2_estrelas.png\"),
+	preload(\"res://Sprites/ArtesOficiais/vitoria_3_estrelas.png\"),
+]
+
+@onready var window = $panel/sprite
+@onready var title = $panel/sprite/Title
+@onready var time_label = $panel/sprite/time
+@onready var retry_btn = $panel/sprite/Retry
+@onready var menu_btn = $panel/sprite/Menu
+
+
+func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	hide()
+	Game.run_won.connect(_on_run_won)
+	Game.run_lost.connect(_on_run_lost)
+	retry_btn.pressed.connect(_on_retry_pressed)
+	menu_btn.pressed.connect(_on_menu_pressed)
+
+
+func _on_run_won():
+	title.text = \"Victory\"
+	window.texture = WIN_ICONS[clampi(Game.last_stars, 1, 3) - 1]
+	_open()
+
+
+func _on_run_lost():
+	title.text = \"Try again\"
+	window.texture = LOSE_ICON
+	_open()
+
+func _open():
+	time_label.text = \"In Game Time: \" + _format_time(Game.run_time)
+	show()
+	get_tree().paused = true
+
+func _format_time(t: float):
+	return \"%d:%02d\" % [int(t / 60.0), int(t) % 60]
+
+func _on_retry_pressed():
+	get_tree().paused = false
+	Game.start_run()
+	get_tree().reload_current_scene()
+
+func _on_menu_pressed():
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file(MAIN_MENU)
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eu0sw"]
+texture = ExtResource("3_oock5")
+
+[node name="EndScream" type="CanvasLayer" unique_id=899449056]
+layer = 10
+script = SubResource("GDScript_3ndom")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=45881955]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3882353)
+
+[node name="panel" type="VBoxContainer" parent="." unique_id=1151052043]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -223.0
+offset_right = 160.0
+offset_bottom = 223.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="sprite" type="TextureRect" parent="panel" unique_id=365657712]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 550)
+layout_mode = 2
+texture = ExtResource("1_al83f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="time" type="Label" parent="panel/sprite" unique_id=383569536]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 349.0
+offset_right = 470.0
+offset_bottom = 369.0
+theme_override_fonts/font = ExtResource("2_qwgej")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="panel/sprite" unique_id=907454097]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 75.0
+offset_right = 486.0
+offset_bottom = 137.0
+theme_override_fonts/font = ExtResource("2_qwgej")
+theme_override_font_sizes/font_size = 60
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="panel/sprite" unique_id=1316429186]
+texture_filter = 1
+layout_mode = 0
+offset_left = 286.0
+offset_top = 389.0
+offset_right = 336.0
+offset_bottom = 439.0
+scale = Vector2(1.7, 1.7)
+theme_override_styles/normal = SubResource("StyleBoxTexture_eu0sw")
+
+[node name="Sprite2D" type="Sprite2D" parent="panel/sprite/Retry" unique_id=1601516165]
+position = Vector2(24.602667, 24.799122)
+rotation = -0.02617994
+scale = Vector2(1.4053122, 1.349726)
+texture = ExtResource("4_oock5")
+
+[node name="Menu" type="Button" parent="panel/sprite" unique_id=216361372]
+texture_filter = 1
+layout_mode = 0
+offset_left = 120.0
+offset_top = 389.0
+offset_right = 170.0
+offset_bottom = 439.0
+scale = Vector2(1.7, 1.7)
+theme_override_styles/normal = SubResource("StyleBoxTexture_eu0sw")
+
+[node name="Sprite2D" type="Sprite2D" parent="panel/sprite/Menu" unique_id=836593457]
+position = Vector2(25.00001, 25.500011)
+scale = Vector2(1.2499994, 1.2187507)
+texture = ExtResource("5_oock5")
+
+[connection signal="pressed" from="panel/sprite/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="panel/sprite/Menu" to="." method="_on_menu_pressed"]

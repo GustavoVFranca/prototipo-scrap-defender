@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rpaesa0pdjo4"]
 
 [ext_resource type="Script" uid="uid://cdy0j1uoprvua" path="res://Mobs/RealGuard.gd" id="1_cpf25"]
-[ext_resource type="Texture2D" uid="uid://bud0ymckeqjth" path="res://Sprites/Mobs/guarda_real.png" id="1_sgbno"]
+[ext_resource type="Texture2D" uid="uid://b68jxna2vdalm" path="res://Sprites/MobsOficial/guarda_real.png" id="2_cpf25"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cpf25"]
 radius = 15.980092
@@ -13,7 +13,7 @@ script = ExtResource("1_cpf25")
 [node name="RealGuardSprite" type="Sprite2D" parent="." unique_id=1146477540]
 texture_filter = 1
 scale = Vector2(1.8, 1.8)
-texture = ExtResource("1_sgbno")
+texture = ExtResource("2_cpf25")
 hframes = 8
 vframes = 8
 

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://12yt7512u73l"]
+
+[ext_resource type="Script" uid="uid://r1wfhgtkicvh" path="res://Towers/CanonTower/cannon_bullet.gd" id="1_n76ql"]
+[ext_resource type="Texture2D" uid="uid://cuuapatudhnsp" path="res://Sprites/TorresOficiais/municao_morteiro.png" id="2_n76ql"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dck6a"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_up1lu"]
+radius = 12.941177
+height = 39.999985
+
+[node name="CannonBullet" type="CharacterBody2D" unique_id=1631300883]
+scale = Vector2(1.7, 1.7)
+script = ExtResource("1_n76ql")
+
+[node name="bullet" type="Sprite2D" parent="." unique_id=1956038201]
+texture_filter = 1
+position = Vector2(0.04411769, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_n76ql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=551887091]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dck6a")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=384957214]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1331790824]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_up1lu")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
