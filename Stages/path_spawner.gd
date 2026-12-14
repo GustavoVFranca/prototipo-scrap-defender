@@ -109,3 +109,7 @@ func check_wave_finished():
 	if wave_running and all_blocks_spawned and left_enemies_alive == 0:
 		wave_running = false
 		wave_finished.emit()
+		
+		var every = int(Game.get_upgrade_bonus(preload("res://Upgrades/health_regen.tres")))
+		if every > 0 and Game.current_wave % every == 0:
+			Game.base_health = mini(Game.base_health + 3, Game.max_health)

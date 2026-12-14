@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://272pgrkb46a2"]
 
 [ext_resource type="Script" uid="uid://h24pbanrgp3" path="res://Scenes/SkillTree.gd" id="1_whq3u"]
-[ext_resource type="Texture2D" uid="uid://dd54euqohcwki" path="res://Sprites/ArtesOficiais/fundoUpgradesBranco.png" id="2_8h856"]
+[ext_resource type="Texture2D" uid="uid://d2r5dgwrii0kr" path="res://Sprites/ArtesOficiais/FundoArvoreCinza2.png" id="2_m5jn4"]
 [ext_resource type="Texture2D" uid="uid://cpsga5cxkovdp" path="res://Sprites/ArtesOficiais/PontosTree.png" id="3_neqmh"]
 [ext_resource type="Texture2D" uid="uid://cfk4la2yeifwj" path="res://Sprites/ArtesOficiais/botaoArvoreBranco.png" id="4_8h856"]
 [ext_resource type="Resource" uid="uid://crgqip3kg10up" path="res://Upgrades/starting_coins.tres" id="5_eofs1"]
@@ -115,7 +115,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_8h856")
+texture = ExtResource("2_m5jn4")
 expand_mode = 1
 stretch_mode = 6
 

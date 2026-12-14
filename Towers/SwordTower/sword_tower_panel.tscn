@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d3axhsxhsp6bn"]
 
 [ext_resource type="Texture2D" uid="uid://syr6q0cyb16l" path="res://Sprites/ArtesOficiais/PanelTorrePequeno.png" id="1_bkamq"]
-[ext_resource type="Script" uid="uid://dcx0ihskr6njy" path="res://SwordTower/sword_tower_panel.gd" id="2_bkamq"]
-[ext_resource type="Texture2D" uid="uid://n0ksjc7cyel5" path="res://Sprites/ui_oficina/espadas.png" id="3_x0byq"]
+[ext_resource type="Script" uid="uid://dcx0ihskr6njy" path="res://Towers/SwordTower/sword_tower_panel.gd" id="2_bkamq"]
+[ext_resource type="Texture2D" uid="uid://wgqu77mi0ujs" path="res://Sprites/TorresOficiais/icone_torre1.png" id="3_k4na6"]
 [ext_resource type="Texture2D" uid="uid://8u7l6040r0m0" path="res://Sprites/OficialIcons/dinheiro.png" id="4_x0byq"]
 [ext_resource type="FontFile" uid="uid://jk86lx6gtrw3" path="res://Font/PixelifySans-Medium.ttf" id="5_cltf7"]
 
@@ -19,9 +19,9 @@ script = ExtResource("2_bkamq")
 
 [node name="SwordTowerIcon" type="Sprite2D" parent="." unique_id=1921920728]
 texture_filter = 1
-position = Vector2(74, 57)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("3_x0byq")
+position = Vector2(69, 63.000008)
+scale = Vector2(1.84375, 1.875)
+texture = ExtResource("3_k4na6")
 
 [node name="Coin" type="Sprite2D" parent="." unique_id=137172007]
 texture_filter = 1

@@ -6,6 +6,7 @@ const ANIM_FPS = 10.0
 
 @export var speed: float = 120;
 var Health = 30
+var coin_drop = 5
 var damage = 7
 
 @onready var sprite = $RealGuardSprite
@@ -22,7 +23,7 @@ func _process(delta):
 		death()
 		
 	if Health <= 0:
-		Game.base_coins += 1
+		Game.give_kill_reward(coin_drop)
 		death()
 	
 	update_sprite(delta)

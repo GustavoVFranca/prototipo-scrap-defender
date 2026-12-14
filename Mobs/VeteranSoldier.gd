@@ -6,6 +6,7 @@ const ANIM_FPS = 10.0
 
 @export var speed: float = 150;
 var Health = 20
+var coin_drop = 3
 var damage = 3
 
 @onready var sprite = $VeteranSoldierSprite

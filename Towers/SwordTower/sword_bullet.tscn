@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dexbug6nvs37c"]
 
-[ext_resource type="Script" uid="uid://ulni34xoret2" path="res://SwordTower/sword_bullet.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://x2waaw10o3bg" path="res://Sprites/espada.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://ulni34xoret2" path="res://Towers/SwordTower/sword_bullet.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://blwlun7kv50qm" path="res://Sprites/TorresOficiais/espada (1).png" id="2_p22h1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dck6a"]
 
@@ -15,7 +15,7 @@ script = ExtResource("1_script")
 
 [node name="Sword" type="Sprite2D" parent="." unique_id=1956038201]
 texture_filter = 1
-texture = ExtResource("2_tex")
+texture = ExtResource("2_p22h1")
 hframes = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=551887091]

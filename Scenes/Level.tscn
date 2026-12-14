@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://y1lm0cb2t8wo"]
 
-[ext_resource type="Texture2D" uid="uid://my7momsxbgqc" path="res://Sprites/Maps/scrap_defender_build_mask.png" id="1_0plju"]
+[ext_resource type="Texture2D" uid="uid://cfrpv4q2x0ro1" path="res://Sprites/build_mask.png" id="1_vsvp5"]
 [ext_resource type="Texture2D" uid="uid://sy5m8j7rlbc2" path="res://Sprites/Maps/magipunk-scrapyard-map-1632.png" id="2_0plju"]
 
 [sub_resource type="GDScript" id="GDScript_bhunq"]
@@ -24,7 +24,7 @@ point_count = 37
 
 [node name="Stage2" type="Node2D" unique_id=2068165640]
 script = SubResource("GDScript_bhunq")
-build_mask = ExtResource("1_0plju")
+build_mask = ExtResource("1_vsvp5")
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1435452978]
 texture = ExtResource("2_0plju")

@@ -1,19 +1,40 @@
 extends StaticBody2D
 
+const RANGE_UP = preload("res://Upgrades/tower_range.tres")
+const DAMAGE_UP = preload("res://Upgrades/tower_damage.tres")
+const SPEED_UP = preload("res://Upgrades/tower_attack_speed.tres")
+const DOUBLE_SHOT = preload("res://Upgrades/double_shot.tres")
+const UP_DISCOUNT = preload("res://Upgrades/upgrade_discount.tres")
+
 signal selecionada(torre)
-var Bullet = preload("res://SwordTower/sword_bullet.tscn")
+var Bullet = preload("res://towers/SwordTower/sword_bullet.tscn")
 var bulletDamage = 5
 var currTargets = []
 var curr
-const BUILD_COST = 8
+const BUILD_COST = 10
 var towerVallue = BUILD_COST
+var level_range = 0
+var level_power = 0
+var level_speed = 0
 
 var reload = 0
 var range = 400
 
+const RANGE_SCALE = 0.5
+const DAMAGE_SCALE = 0.5
+const SPEED_SCALE = 0.5
+
 @onready var timer = get_node("Upgrade/ReloadBar/Timer")
 @onready var head = $Head
 var startShooting = false
+
+func recalc():
+	range = 400 + Game.get_upgrade_bonus(RANGE_UP) * RANGE_SCALE + 30 * level_range
+	bulletDamage = 5 + roundi(Game.get_upgrade_bonus(DAMAGE_UP) * DAMAGE_SCALE) + level_power
+	timer.wait_time = maxf(0.2, 2.0 - Game.get_upgrade_bonus(SPEED_UP) * SPEED_SCALE - 0.1 * level_speed)
+	
+func _ready():
+	recalc()
 
 func _process(delta):
 	curr = find_target()
@@ -37,7 +58,7 @@ func find_target():
 				best = follow
 	return best
 		
-func Shoot():
+func fire():
 	if not is_instance_valid(curr):
 		return
 	var tempBullet = Bullet.instantiate()
@@ -45,6 +66,12 @@ func Shoot():
 	tempBullet.bulletDamage = bulletDamage
 	get_node("BulletContainer").add_child(tempBullet)
 	tempBullet.global_position = $Aim.global_position
+
+func Shoot():
+	fire()
+	if randf() * 100.0 < Game.get_upgrade_bonus(DOUBLE_SHOT):
+		await get_tree().create_timer(0.1).timeout
+		fire()
 		
 func _on_tower_body_entered(body):
 	if body.is_in_group("enemies"):
@@ -84,23 +111,28 @@ func sell_tower():
 	self.queue_free()
 	
 func upgrade_range():
-	if Game.base_coins >= 2:
-		range += 30
-		Game.base_coins -= 2
-		towerVallue += 2
+	var cost = Game.discount(2, UP_DISCOUNT)
+	if Game.base_coins >= cost:
+		level_range += 1
+		recalc()
+		Game.base_coins -= cost
+		towerVallue += cost
 
 func upgrade_power():
-	if Game.base_coins >= 3:
-		bulletDamage += 1
-		Game.base_coins -= 3
-		towerVallue += 3
+	var cost = Game.discount(3, UP_DISCOUNT)
+	if Game.base_coins >= cost:
+		level_power += 1
+		recalc()
+		Game.base_coins -= cost
+		towerVallue += cost
 
 func upgrade_attack_speed():
-	if Game.base_coins >= 3 and reload < 1.0:
-		reload = minf(reload + 0.1, 1.0)
-		timer.wait_time = 2.0 - reload
-		Game.base_coins -= 3
-		towerVallue += 3
+	var cost = Game.discount(3, UP_DISCOUNT)
+	if Game.base_coins >= cost and level_speed < 10:
+		level_speed += 1
+		recalc()
+		Game.base_coins -= cost
+		towerVallue += cost
 		
 func aim_at(target_pos: Vector2) -> void:
 	var angle = (target_pos - global_position).angle()

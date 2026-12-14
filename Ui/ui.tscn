@@ -1,15 +1,12 @@
 [gd_scene format=3 uid="uid://b3ibg3wfoj41i"]
 
-[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://SwordTower/sword_tower_panel.tscn" id="1_qqq2s"]
+[ext_resource type="PackedScene" uid="uid://d3axhsxhsp6bn" path="res://Towers/SwordTower/sword_tower_panel.tscn" id="1_qqq2s"]
 [ext_resource type="Script" uid="uid://ch8yog1ajq3qd" path="res://Ui/ui.gd" id="1_w4ehi"]
-[ext_resource type="Texture2D" uid="uid://cfbusbcxby0h6" path="res://Sprites/loja_300x1080_borda.png" id="2_w5fk2"]
+[ext_resource type="Texture2D" uid="uid://catjvld0xtyke" path="res://Sprites/ArtesOficiais/lojaCinzaDegrade2.png" id="2_wy031"]
 [ext_resource type="Texture2D" uid="uid://syr6q0cyb16l" path="res://Sprites/ArtesOficiais/PanelTorrePequeno.png" id="4_q8enj"]
 [ext_resource type="Script" uid="uid://bqo75setf0tx4" path="res://Ui/wave.gd" id="5_dmtmy"]
-[ext_resource type="Texture2D" uid="uid://de3ngx0rufiqe" path="res://Sprites/ui_oficina/alcance.png" id="6_8ergs"]
 [ext_resource type="Texture2D" uid="uid://cm7umy4rtvip" path="res://Sprites/ArtesOficiais/fecharAba].png" id="6_q8enj"]
-[ext_resource type="Texture2D" uid="uid://cibvkjkenould" path="res://Sprites/painel_upgrade_300x500_borda.png" id="7_q8enj"]
-[ext_resource type="Texture2D" uid="uid://cxsqmeijda0hq" path="res://Sprites/ui_oficina/recarga.png" id="7_wy031"]
-[ext_resource type="Texture2D" uid="uid://s12j450fc4tx" path="res://Sprites/ui_oficina/dano.png" id="8_fsgns"]
+[ext_resource type="Texture2D" uid="uid://csxbs45s0obbe" path="res://Sprites/ArtesOficiais/painelUpgradeCinzaDegrade2.png" id="8_fsgns"]
 [ext_resource type="Texture2D" uid="uid://cgg0xsses6r4p" path="res://Sprites/ArtesOficiais/botaoUpgrades.png" id="8_hv3h5"]
 [ext_resource type="Texture2D" uid="uid://ul7xjqlcruk2" path="res://Sprites/ArtesOficiais/fechar.png" id="9_iyhod"]
 [ext_resource type="Texture2D" uid="uid://pgod6pdxtx8o" path="res://Sprites/ArtesOficiais/botaoSell.png" id="11_hv3h5"]
@@ -20,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://844da4s7blsj" path="res://Sprites/OficialIcons/demonio.png" id="18_j6j3b"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ougo"]
-texture = ExtResource("2_w5fk2")
+texture = ExtResource("2_wy031")
 
 [sub_resource type="GDScript" id="GDScript_bhunq"]
 resource_name = "TowersPanel"
@@ -57,12 +54,6 @@ func _alternar_loja() -> void:
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyhod"]
 texture = ExtResource("4_q8enj")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w5fk2"]
-texture = ExtResource("4_q8enj")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q8enj"]
-texture = ExtResource("4_q8enj")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ndom"]
 texture = ExtResource("6_q8enj")
 
@@ -79,7 +70,7 @@ bg_color = Color(0.56, 0.93, 0.56, 1)
 bg_color = Color(0, 0.69411767, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i515n"]
-texture = ExtResource("7_q8enj")
+texture = ExtResource("8_fsgns")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yf5fn"]
 content_margin_left = 12.0
@@ -178,20 +169,13 @@ offset_bottom = 1044.0
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_iyhod")
 
-[node name="RedTowerPanel2" parent="TowersPanel/FlowContainer" unique_id=1073775327 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_w5fk2")
-
-[node name="RedTowerPanel3" parent="TowersPanel/FlowContainer" unique_id=1657318598 instance=ExtResource("1_qqq2s")]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_q8enj")
-
 [node name="Aba" type="Button" parent="TowersPanel" unique_id=1654048653]
 texture_filter = 1
 layout_mode = 0
-offset_left = -40.0
-offset_top = 41.0
-offset_bottom = 80.0
+offset_left = -48.0
+offset_top = 16.0
+offset_right = -8.0
+offset_bottom = 55.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
 theme_override_styles/normal = SubResource("StyleBoxTexture_3ndom")
@@ -247,125 +231,129 @@ vertical_alignment = 1
 [node name="UpgradePanel" type="Panel" parent="." unique_id=844832204]
 texture_filter = 1
 offset_left = 1304.0
-offset_top = 264.0
+offset_top = 262.0
 offset_right = 1604.0
-offset_bottom = 764.0
+offset_bottom = 762.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i515n")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="UpgradePanel" unique_id=404252627]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 33.0
-offset_right = 259.0
-offset_bottom = 405.0
-theme_override_constants/separation = 24
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 276.0
+offset_bottom = 360.0
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Range" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=2119014097]
 texture_filter = 1
-custom_minimum_size = Vector2(224, 80)
+custom_minimum_size = Vector2(252, 72)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
 theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
-icon = ExtResource("6_8ergs")
 
 [node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Range" unique_id=1659757847]
 layout_mode = 1
-offset_left = 68.0
-offset_top = 48.0
-offset_right = 163.0
-offset_bottom = 71.0
+offset_left = 5.0
+offset_top = 38.0
+offset_right = 247.0
+offset_bottom = 61.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "10000"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="UpgradePanel/HBoxContainer/Range" unique_id=470046567]
 layout_mode = 1
-offset_left = 68.0
-offset_top = 12.0
-offset_right = 163.0
-offset_bottom = 35.0
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 246.0
+offset_bottom = 37.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "Range"
 horizontal_alignment = 1
 
 [node name="AttackSpeed" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1259158454]
 texture_filter = 1
-custom_minimum_size = Vector2(224, 80)
+custom_minimum_size = Vector2(252, 72)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
 theme_override_styles/normal = SubResource("StyleBoxTexture_57qmd")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
-icon = ExtResource("7_wy031")
 
 [node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=2002764438]
 layout_mode = 1
-offset_left = 68.0
-offset_top = 48.0
-offset_right = 163.0
-offset_bottom = 71.0
+offset_left = 5.0
+offset_top = 37.0
+offset_right = 246.0
+offset_bottom = 67.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "10000"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="UpgradePanel/HBoxContainer/AttackSpeed" unique_id=128424647]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 12.0
-offset_right = 128.0
-offset_bottom = 35.0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 36.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "Attack speed"
+horizontal_alignment = 1
 
 [node name="Power" type="Button" parent="UpgradePanel/HBoxContainer" unique_id=1755220720]
 texture_filter = 1
-custom_minimum_size = Vector2(224, 80)
+custom_minimum_size = Vector2(252, 72)
 layout_mode = 2
 theme_override_constants/icon_max_width = 36
 theme_override_styles/normal = SubResource("StyleBoxTexture_d0u6y")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
-icon = ExtResource("8_fsgns")
 
 [node name="Label" type="Label" parent="UpgradePanel/HBoxContainer/Power" unique_id=807137601]
 layout_mode = 1
-offset_left = 68.0
-offset_top = 48.0
-offset_right = 163.0
-offset_bottom = 71.0
+offset_left = 5.0
+offset_top = 35.0
+offset_right = 245.0
+offset_bottom = 58.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "10000"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="UpgradePanel/HBoxContainer/Power" unique_id=2023588541]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 12.0
-offset_right = 163.0
-offset_bottom = 35.0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 36.0
 theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "Power"
 horizontal_alignment = 1
 
 [node name="Sell" type="Button" parent="UpgradePanel" unique_id=821245887]
 texture_filter = 1
 layout_mode = 1
-offset_left = 35.0
-offset_top = 401.0
-offset_right = 260.0
-offset_bottom = 461.0
+offset_left = 24.0
+offset_top = 412.0
+offset_right = 276.0
+offset_bottom = 476.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_spu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_i7tns")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2gq2s")
@@ -373,20 +361,26 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_2gq2s")
 [node name="Label" type="Label" parent="UpgradePanel/Sell" unique_id=1771458520]
 layout_mode = 0
 offset_top = 3.0
-offset_right = 221.0
-offset_bottom = 58.0
+offset_right = 248.0
+offset_bottom = 60.0
 theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
 text = "SELL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Title" type="Label" parent="UpgradePanel" unique_id=1470170443]
 layout_mode = 1
-offset_top = 12.0
-offset_right = 293.0
-offset_bottom = 48.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -148.5
+offset_right = 148.5
+offset_bottom = 36.0
+grow_horizontal = 2
+pivot_offset = Vector2(0, 16)
 theme_override_fonts/font = ExtResource("14_wy031")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "Upgrades"
 horizontal_alignment = 1
 
@@ -395,10 +389,183 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -44.0
-offset_top = 14.0
-offset_right = -12.0
-offset_bottom = 46.0
+offset_left = -52.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_a2gh4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dmtmy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w4ehi")
+expand_icon = true
+
+[node name="UpgradePanel" type="Panel" parent="UpgradePanel" unique_id=476653040]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1304.0
+offset_top = 262.0
+offset_right = 1604.0
+offset_bottom = 762.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_i515n")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="UpgradePanel/UpgradePanel" unique_id=617225909]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 276.0
+offset_bottom = 360.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Range" type="Button" parent="UpgradePanel/UpgradePanel/HBoxContainer" unique_id=1129018593]
+texture_filter = 1
+custom_minimum_size = Vector2(252, 72)
+layout_mode = 2
+theme_override_constants/icon_max_width = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/Range" unique_id=2037397594]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 38.0
+offset_right = 247.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/Range" unique_id=728230896]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 246.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "Range"
+horizontal_alignment = 1
+
+[node name="AttackSpeed" type="Button" parent="UpgradePanel/UpgradePanel/HBoxContainer" unique_id=1711176598]
+texture_filter = 1
+custom_minimum_size = Vector2(252, 72)
+layout_mode = 2
+theme_override_constants/icon_max_width = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1039047088]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 37.0
+offset_right = 246.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/AttackSpeed" unique_id=1473516299]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "Attack speed"
+horizontal_alignment = 1
+
+[node name="Power" type="Button" parent="UpgradePanel/UpgradePanel/HBoxContainer" unique_id=1510620415]
+texture_filter = 1
+custom_minimum_size = Vector2(252, 72)
+layout_mode = 2
+theme_override_constants/icon_max_width = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_d0u6y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1esiv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f8o3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qr0ht")
+
+[node name="Label" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/Power" unique_id=593611294]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 35.0
+offset_right = 245.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "10000"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="UpgradePanel/UpgradePanel/HBoxContainer/Power" unique_id=2009613535]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "Power"
+horizontal_alignment = 1
+
+[node name="Sell" type="Button" parent="UpgradePanel/UpgradePanel" unique_id=833811664]
+texture_filter = 1
+layout_mode = 1
+offset_left = 24.0
+offset_top = 412.0
+offset_right = 276.0
+offset_bottom = 476.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_spu50")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i7tns")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2gq2s")
+
+[node name="Label" type="Label" parent="UpgradePanel/UpgradePanel/Sell" unique_id=1366932744]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 248.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 24
+text = "SELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="UpgradePanel/UpgradePanel" unique_id=289335316]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -148.5
+offset_right = 148.5
+offset_bottom = 36.0
+grow_horizontal = 2
+pivot_offset = Vector2(0, 16)
+theme_override_fonts/font = ExtResource("14_wy031")
+theme_override_font_sizes/font_size = 32
+text = "Upgrades"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="UpgradePanel/UpgradePanel" unique_id=687052323]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 44.0
 grow_horizontal = 0
 theme_override_constants/icon_max_width = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_a2gh4")
@@ -413,10 +580,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -955.0
-offset_top = -535.0
-offset_right = -735.0
-offset_bottom = -455.0
+offset_left = -944.0
+offset_top = -524.0
+offset_right = -724.0
+offset_bottom = -444.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
@@ -448,10 +615,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -582.0
-offset_top = -534.0
-offset_right = -362.0
-offset_bottom = -454.0
+offset_left = -600.0
+offset_top = -524.0
+offset_right = -380.0
+offset_bottom = -444.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
@@ -483,10 +650,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 195.0
-offset_top = -534.0
-offset_right = 415.0
-offset_bottom = -454.0
+offset_left = -256.0
+offset_top = -524.0
+offset_right = -36.0
+offset_bottom = -444.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)

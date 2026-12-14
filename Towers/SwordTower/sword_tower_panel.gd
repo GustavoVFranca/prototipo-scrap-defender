@@ -1,13 +1,18 @@
 extends Panel
 
-@onready var tower = preload("res://SwordTower/sword_tower.tscn")
+@onready var tower = preload("res://Towers/SwordTower/sword_tower.tscn")
 
-const RedTower = preload("res://SwordTower/sword_tower.gd")
+const RedTower = preload("res://Towers/SwordTower/sword_tower.gd")
 const COST = RedTower.BUILD_COST
+const DISCOUNT = preload("res://Upgrades/tower_discount.tres")
 const UI_LIMIT_X = 1620
 
 var build_image: Image
 var ghost: Node2D = null
+
+
+func _cost() -> int:
+	return Game.discount(COST, DISCOUNT)
 
 
 func _get_build_image() -> Image:
@@ -29,10 +34,9 @@ func _can_build_here(pos: Vector2) -> bool:
 
 
 func _on_gui_input(event: InputEvent):
-	if Game.base_coins < COST:
+	if Game.base_coins < _cost():
 		return
 
-	# CLICOU COM O MOUSE
 	if event is InputEventMouseButton and event.button_mask == 1:
 		if ghost != null:
 			return
@@ -41,7 +45,6 @@ func _on_gui_input(event: InputEvent):
 		ghost.process_mode = Node.PROCESS_MODE_DISABLED
 		ghost.global_position = event.global_position
 
-	# ARRASTANDO O MOUSE
 	elif event is InputEventMouseMotion and event.button_mask == 1:
 		if ghost != null:
 			ghost.global_position = event.global_position
@@ -55,7 +58,6 @@ func _on_gui_input(event: InputEvent):
 			else:
 				ghost.get_node("Area").modulate = Color(1, 0, 0, 0.3)
 
-	# SOLTOU O MOUSE
 	elif event is InputEventMouseButton and event.button_mask == 0:
 		if ghost != null:
 			var targets = ghost.get_node("TowerDetector").get_overlapping_bodies()
@@ -63,6 +65,7 @@ func _on_gui_input(event: InputEvent):
 			var pode = tile_ok and targets.size() == 0 and event.global_position.x < UI_LIMIT_X
 
 			if pode:
+				var cost = _cost()
 				var nova = tower.instantiate()
 				get_tree().get_root().get_node("MainOf/Towers").add_child(nova)
 
@@ -71,7 +74,8 @@ func _on_gui_input(event: InputEvent):
 
 				nova.global_position = event.global_position
 				nova.get_node("Area").hide()
-				Game.base_coins -= COST
+				nova.towerVallue = cost
+				Game.base_coins -= cost
 
 			ghost.queue_free()
 			ghost = null
